@@ -66,6 +66,8 @@ public class GraveEntity extends Entity {
     private static final double WAKE_DISTANCE = 48.0;
     /** A chest that has been away from home this long stops caring about walls on its way back. */
     private static final int RESCUE_TICKS = 400;
+    /** Entity.move() does nothing for a step whose length squared is not above this. */
+    private static final double SMALLEST_MOVE_SQR = 1.0E-7;
     /** From the middle of the balloon down to the bottom of its hit box. */
     private static final double BALLOON_BOX_DROP = 0.75;
 
@@ -409,7 +411,15 @@ public class GraveEntity extends Entity {
         Vec3 wanted = new Vec3(this.physics.chestVx(), this.physics.chestVy(), this.physics.chestVz());
         Vec3 before = this.position();
         this.noPhysics = this.ticksAway > RESCUE_TICKS;
-        this.move(MoverType.SELF, wanted);
+        if (!this.noPhysics && wanted.lengthSqr() <= SMALLEST_MOVE_SQR) {
+            // The game drops moves this small, which would leave the chest a hair's breadth from
+            // home for good. The last creep home is done here, still not into blocks.
+            if (this.level().noCollision(this, this.getBoundingBox().move(wanted))) {
+                this.setPos(before.add(wanted));
+            }
+        } else {
+            this.move(MoverType.SELF, wanted);
+        }
         this.setDeltaMovement(Vec3.ZERO);
         Vec3 moved = this.position().subtract(before);
         this.physics.chestMoved(moved.x, moved.y, moved.z,
