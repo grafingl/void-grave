@@ -66,7 +66,7 @@ public final class GraveRenderer extends EntityRenderer<GraveEntity> {
         this.model.renderToBuffer(poseStack, buffers.getBuffer(RenderType.eyes(GLOW)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
                 FastColor.ARGB32.colorFromFloat(1.0F, glow, glow, glow));
 
-        if (alpha > 0.5F) {
+        if (alpha > 0.2F) {
             this.renderString(poseStack, buffers, light, age);
         }
         poseStack.popPose();
