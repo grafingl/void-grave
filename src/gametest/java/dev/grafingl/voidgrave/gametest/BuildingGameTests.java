@@ -95,7 +95,8 @@ public class BuildingGameTests {
             helper.assertTrue(GraveRestorer.takeAll(chest, builder) == GraveRestorer.Outcome.ALL_RESTORED, "the items should still be there to take");
         });
         helper.succeedWhen(() -> {
-            helper.assertTrue(chest.isRemoved(), "the emptied chest should fade away");
+            helper.assertTrue(chest.isRemoved(), "the emptied chest should fade away (fading: " + chest.isDissolving() + ", empty: " + chest.contents().isEmpty()
+                    + ", ticks lived: " + chest.tickCount + ", at " + chest.position() + ", ticking there: " + level.isPositionEntityTicking(chest.blockPosition()) + ")");
             for (BlockPos pos : built) {
                 helper.assertTrue(level.getBlockState(pos).is(Blocks.STONE), "blocks must stay when the chest is gone, missing at " + pos);
             }
