@@ -78,6 +78,7 @@ public final class ScreenshotRun {
     private static final int WIDE_VIEW_UP = 6;
     private static final int WIDE_VIEW_BACK = 18;
     private static final int CLOSE_VIEW_BACK = 6;
+    private static final int BUILD_VIEW_BACK = 2;
 
     private static int step;
     private static int wait;
@@ -291,7 +292,8 @@ public final class ScreenshotRun {
             // ---- building off the chest
             case 200 -> {
                 onServer(server, player -> {
-                    toCloseView(player, -4.0F);
+                    // Close enough for the server to accept a click on the chest.
+                    toBuildView(player);
                     player.getInventory().setItem(0, new ItemStack(Items.STONE, 8));
                     player.getInventory().selected = 0;
                     player.connection.send(new ClientboundSetCarriedItemPacket(0));
@@ -304,16 +306,30 @@ public final class ScreenshotRun {
                 buildOn(minecraft, -1.0, 0.45, 0.0);
                 buildOn(minecraft, 1.0, 0.45, 0.0);
                 buildOn(minecraft, 0.0, 0.0, 0.0);
-                next(10);
+                next(6);
             }
             case 202 -> {
-                shot(minecraft, "readme_build");
-                onServer(server, player -> LOGGER.info("HARNESS blocks built off the sides and the bottom of the chest: {}, stone left in hand: {}, chest clear of blocks: {} (the server sees {} in hand, sneaking: {})",
-                        stoneAround(player), player.getInventory().getItem(0).getCount(), clearOfBlocks(grave(player)), player.getMainHandItem(), player.isShiftKeyDown()));
-                buildOn(minecraft, 0.0, 1.0, 0.0);
-                next(40);
+                onServer(server, player -> toCloseView(player, -4.0F));
+                next(14);
             }
             case 203 -> {
+                shot(minecraft, "readme_build");
+                onServer(server, player -> {
+                    LOGGER.info("HARNESS blocks built off the sides and the bottom of the chest: {}, stone left in hand: {}, chest clear of blocks: {}",
+                            stoneAround(player), player.getInventory().getItem(0).getCount(), clearOfBlocks(grave(player)));
+                    toBuildView(player);
+                });
+                next(12);
+            }
+            case 204 -> {
+                buildOn(minecraft, 0.0, 1.0, 0.0);
+                next(6);
+            }
+            case 205 -> {
+                onServer(server, player -> toCloseView(player, -4.0F));
+                next(40);
+            }
+            case 206 -> {
                 shot(minecraft, "31_block_above_the_chest");
                 onServer(server, player -> {
                     GraveEntity grave = grave(player);
@@ -323,7 +339,7 @@ public final class ScreenshotRun {
                 });
                 next(60);
             }
-            case 204 -> {
+            case 207 -> {
                 shot(minecraft, "32_knocked_between_blocks");
                 minecraft.options.keyShift.setDown(false);
                 onServer(server, player -> {
@@ -562,6 +578,7 @@ public final class ScreenshotRun {
                 tree.value().place(level, level.getChunkSource().getGenerator(), level.getRandom(), island.offset(1, 1, 1)));
         level.setBlockAndUpdate(base.offset(0, WIDE_VIEW_UP, -WIDE_VIEW_BACK), Blocks.BARRIER.defaultBlockState());
         level.setBlockAndUpdate(base.offset(0, 0, -CLOSE_VIEW_BACK), Blocks.BARRIER.defaultBlockState());
+        level.setBlockAndUpdate(base.offset(0, 0, -BUILD_VIEW_BACK), Blocks.BARRIER.defaultBlockState());
     }
 
     private static void toIsland(ServerPlayer player) {
@@ -570,6 +587,10 @@ public final class ScreenshotRun {
 
     private static void toWideView(ServerPlayer player, float pitch) {
         player.teleportTo(player.serverLevel(), base.getX() + 0.5, bottom + WIDE_VIEW_UP + 1.0, base.getZ() - WIDE_VIEW_BACK + 0.95, 0.0F, pitch);
+    }
+
+    private static void toBuildView(ServerPlayer player) {
+        player.teleportTo(player.serverLevel(), base.getX() + 0.5, bottom + 1.0, base.getZ() - BUILD_VIEW_BACK + 0.95, 0.0F, 10.0F);
     }
 
     private static void toCloseView(ServerPlayer player, float pitch) {
@@ -740,10 +761,7 @@ public final class ScreenshotRun {
                         (box.minX + box.maxX) / 2.0 + across * box.getXsize() / 2.0,
                         box.minY + up * box.getYsize(),
                         (box.minZ + box.maxZ) / 2.0 + deep * box.getZsize() / 2.0);
-                minecraft.player.input.shiftKeyDown = true;
-                Object result = minecraft.gameMode.interactAt(minecraft.player, chest, new EntityHitResult(chest, spot), InteractionHand.MAIN_HAND);
-                LOGGER.info("HARNESS sneak-click on the chest at {} with {} in hand, sneaking: {}, the client says {}",
-                        spot.subtract(chest.position()), minecraft.player.getMainHandItem(), minecraft.player.isShiftKeyDown(), result);
+                minecraft.gameMode.interactAt(minecraft.player, chest, new EntityHitResult(chest, spot), InteractionHand.MAIN_HAND);
                 return;
             }
         }
