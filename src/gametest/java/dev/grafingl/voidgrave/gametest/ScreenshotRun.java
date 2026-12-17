@@ -58,7 +58,7 @@ public final class ScreenshotRun {
     private static final int FAR_AWAY = 300;
     private static final float SLOW_TICK_RATE = 4.0F;
     private static final int ISLAND_X = -10;
-    private static final int ISLAND_UP = 14;
+    private static final int ISLAND_UP = 12;
     private static final int WIDE_VIEW_UP = 6;
     private static final int WIDE_VIEW_BACK = 18;
     private static final int CLOSE_VIEW_BACK = 6;
@@ -181,7 +181,7 @@ public final class ScreenshotRun {
                     minecraft.options.hideGui = true;
                     onServer(server, player -> {
                         server.tickRateManager().setTickRate(SLOW_TICK_RATE);
-                        toWideView(player, 8.0F);
+                        toWideView(player, 4.0F);
                     });
                     next(3);
                 }
@@ -375,8 +375,8 @@ public final class ScreenshotRun {
         level.setBlockAndUpdate(island.offset(3, 1, 0), Blocks.SHORT_GRASS.defaultBlockState());
         level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getHolder(TreeFeatures.OAK).ifPresent(tree ->
                 tree.value().place(level, level.getChunkSource().getGenerator(), level.getRandom(), island.offset(1, 1, 1)));
-        level.setBlockAndUpdate(base.offset(0, WIDE_VIEW_UP, -WIDE_VIEW_BACK), Blocks.GLASS.defaultBlockState());
-        level.setBlockAndUpdate(base.offset(0, 0, -CLOSE_VIEW_BACK), Blocks.GLASS.defaultBlockState());
+        level.setBlockAndUpdate(base.offset(0, WIDE_VIEW_UP, -WIDE_VIEW_BACK), Blocks.BARRIER.defaultBlockState());
+        level.setBlockAndUpdate(base.offset(0, 0, -CLOSE_VIEW_BACK), Blocks.BARRIER.defaultBlockState());
     }
 
     private static void toIsland(ServerPlayer player) {

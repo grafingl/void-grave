@@ -21,6 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 
 /**
  * Draws the balloon chest: the chest and the balloon each where the physics has them, the rope
@@ -42,6 +43,8 @@ public final class GraveRenderer extends EntityRenderer<GraveEntity> {
     private static final float ROPE_V = 12.0F;
     private static final int ROPE_ROWS = 8;
     private static final float NAME_HEIGHT = 1.0F;
+    /** How far behind the letters their plate sits, in the label's own small units. */
+    private static final float NAME_PLATE_DEPTH = -0.08F;
 
     private final GraveModel model;
     private final ChestPose pose = new ChestPose();
@@ -118,7 +121,7 @@ public final class GraveRenderer extends EntityRenderer<GraveEntity> {
         }
         float nameShown = grave.nameShown(partialTick) * (alpha >= 1.0F ? 1.0F : 0.0F);
         if (nameShown > 0.02F) {
-            this.renderName(grave.getDisplayName(), nameShown, poseStack, buffers, packedLight);
+            this.renderName(grave.getDisplayName(), nameShown, poseStack, buffers);
         }
     }
 
@@ -227,8 +230,11 @@ public final class GraveRenderer extends EntityRenderer<GraveEntity> {
         buffer.addVertex(pose, x, y, z).setColor(-1).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, nx, ny, nz);
     }
 
-    /** The owner's name above the balloon, drawn like any name tag but hidden by walls and able to fade. */
-    private void renderName(Component name, float shown, PoseStack poseStack, MultiBufferSource buffers, int packedLight) {
+    /**
+     * The owner's name above the balloon. Unlike ordinary name tags it is hidden by walls and can
+     * fade; the plate behind the letters is drawn a little further back so the two never fight.
+     */
+    private void renderName(Component name, float shown, PoseStack poseStack, MultiBufferSource buffers) {
         int textAlpha = (int) (shown * 255.0F);
         if (textAlpha < 8) {
             return;
@@ -237,10 +243,17 @@ public final class GraveRenderer extends EntityRenderer<GraveEntity> {
         poseStack.translate(this.pose.balloonX, this.pose.balloonY + NAME_HEIGHT, this.pose.balloonZ);
         poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
         poseStack.scale(0.025F, -0.025F, 0.025F);
+        Matrix4f matrix = poseStack.last().pose();
         Font font = this.getFont();
-        float x = -font.width(name) / 2.0F;
-        int background = (int) (Minecraft.getInstance().options.getBackgroundOpacity(0.25F) * shown * 255.0F) << 24;
-        font.drawInBatch(name, x, 0.0F, textAlpha << 24 | 0xFFFFFF, false, poseStack.last().pose(), buffers, Font.DisplayMode.NORMAL, background, packedLight);
+        float left = -font.width(name) / 2.0F;
+        float right = -left;
+        int plateAlpha = (int) (Minecraft.getInstance().options.getBackgroundOpacity(0.25F) * shown * 255.0F);
+        VertexConsumer plate = buffers.getBuffer(RenderType.textBackground());
+        plate.addVertex(matrix, left - 1.0F, -1.0F, NAME_PLATE_DEPTH).setColor(0, 0, 0, plateAlpha).setLight(LightTexture.FULL_BRIGHT);
+        plate.addVertex(matrix, left - 1.0F, 9.0F, NAME_PLATE_DEPTH).setColor(0, 0, 0, plateAlpha).setLight(LightTexture.FULL_BRIGHT);
+        plate.addVertex(matrix, right + 1.0F, 9.0F, NAME_PLATE_DEPTH).setColor(0, 0, 0, plateAlpha).setLight(LightTexture.FULL_BRIGHT);
+        plate.addVertex(matrix, right + 1.0F, -1.0F, NAME_PLATE_DEPTH).setColor(0, 0, 0, plateAlpha).setLight(LightTexture.FULL_BRIGHT);
+        font.drawInBatch(name, left, 0.0F, textAlpha << 24 | 0xFFFFFF, false, matrix, buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
         poseStack.popPose();
     }
 
