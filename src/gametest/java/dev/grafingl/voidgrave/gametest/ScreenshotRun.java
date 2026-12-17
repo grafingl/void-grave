@@ -1,18 +1,27 @@
 package dev.grafingl.voidgrave.gametest;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.logging.LogUtils;
 import dev.grafingl.voidgrave.ModContent;
 import dev.grafingl.voidgrave.VoidGrave;
 import dev.grafingl.voidgrave.client.GraveScreen;
+import dev.grafingl.voidgrave.client.journal.DeathLogScreen;
 import dev.grafingl.voidgrave.grave.GraveEntity;
 import dev.grafingl.voidgrave.grave.GraveSlots;
+import dev.grafingl.voidgrave.journal.DeathLog;
+import dev.grafingl.voidgrave.journal.DeathLogData;
+import dev.grafingl.voidgrave.journal.DeathRecord;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import net.minecraft.client.GuiMessage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -20,12 +29,16 @@ import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.features.TreeFeatures;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -40,6 +53,9 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorPresets;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -73,6 +89,8 @@ public final class ScreenshotRun {
     private static BlockPos base = BlockPos.ZERO;
     private static int bottom;
     private static final List<ItemStack> expected = new ArrayList<>();
+    private static Vec3 stoodAt = Vec3.ZERO;
+    private static String offered = "";
 
     private ScreenshotRun() {}
 
@@ -139,6 +157,11 @@ public final class ScreenshotRun {
                     buildScene(level);
                     toIsland(player);
                     giveKit(player);
+                    // A few earlier deaths, so that the log has more than one page to show.
+                    Creeper creeper = EntityType.CREEPER.create(level);
+                    DeathLog.recordDeath(player, player.damageSources().fall());
+                    DeathLog.recordDeath(player, player.damageSources().lava());
+                    DeathLog.recordDeath(player, player.damageSources().explosion(creeper, creeper));
                 });
                 next(60);
             }
@@ -172,7 +195,151 @@ public final class ScreenshotRun {
             }
             case 6 -> {
                 minecraft.player.respawn();
+                step = 99;
                 next(40);
+            }
+            // ---- the death log, right after coming back to life
+            case 100 -> {
+                if (minecraft.player.isAlive() && minecraft.screen == null) {
+                    LOGGER.info("HARNESS death logs in the inventory after respawning: {}", minecraft.player.getInventory().countItem(ModContent.DEATH_LOG.get()));
+                    minecraft.setScreen(new ChatScreen(""));
+                    next(5);
+                }
+            }
+            case 101 -> {
+                shot(minecraft, "20_chat_after_respawn");
+                List<Style> links = chatLinks(minecraft);
+                LOGGER.info("HARNESS clickable coordinates in chat: {}", links.size());
+                stoodAt = minecraft.player.position();
+                if (!links.isEmpty()) {
+                    ClickEvent click = links.get(links.size() - 1).getClickEvent();
+                    LOGGER.info("HARNESS the chest's coordinates in chat do this when clicked: {} '{}'", click.getAction(), click.getValue());
+                    minecraft.screen.handleComponentClicked(links.get(links.size() - 1));
+                }
+                next(3);
+            }
+            case 102 -> {
+                LOGGER.info("HARNESS after the click in chat the chat box holds: '{}'", chatBox(minecraft));
+                shot(minecraft, "21_chat_click_fills_command");
+                minecraft.setScreen(null);
+                next(10);
+            }
+            case 103 -> {
+                LOGGER.info("HARNESS the player stayed in place after the click in chat: {}", minecraft.player.position().distanceTo(stoodAt) < 0.01);
+                Inventory inventory = minecraft.player.getInventory();
+                for (int slot = 0; slot < 9; slot++) {
+                    if (inventory.getItem(slot).is(ModContent.DEATH_LOG.get())) {
+                        inventory.selected = slot;
+                    }
+                }
+                minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
+                next(10);
+            }
+            case 104 -> {
+                DeathLogScreen log = deathLog(minecraft);
+                shot(minecraft, "22_death_log");
+                LOGGER.info("HARNESS the death log shows page {} with {} clickable places", log.page() + 1, log.links().size());
+                pointAt(minecraft, log.links().get(1));
+                next(3);
+            }
+            case 105 -> {
+                shot(minecraft, "readme_death_log");
+                deathLog(minecraft).keyPressed(InputConstants.KEY_RIGHT, 0, 0);
+                pointAt(minecraft, null);
+                next(8);
+            }
+            case 106 -> {
+                shot(minecraft, "23_death_log_second_page");
+                LOGGER.info("HARNESS after turning the page the death log shows page {}", deathLog(minecraft).page() + 1);
+                deathLog(minecraft).keyPressed(InputConstants.KEY_LEFT, 0, 0);
+                minecraft.options.guiScale().set(2);
+                minecraft.resizeDisplay();
+                next(8);
+            }
+            case 107 -> {
+                shot(minecraft, "24_death_log_gui_scale_2");
+                minecraft.options.guiScale().set(1);
+                minecraft.resizeDisplay();
+                next(5);
+            }
+            case 108 -> {
+                shot(minecraft, "25_death_log_gui_scale_1");
+                minecraft.options.guiScale().set(3);
+                minecraft.resizeDisplay();
+                next(5);
+            }
+            case 109 -> {
+                DeathLogScreen log = deathLog(minecraft);
+                DeathLogScreen.Link chest = log.links().get(1);
+                offered = chest.command();
+                stoodAt = minecraft.player.position();
+                log.mouseClicked(chest.x() + 2.0, chest.y() + 2.0, InputConstants.MOUSE_BUTTON_LEFT);
+                next(3);
+            }
+            case 110 -> {
+                LOGGER.info("HARNESS a click on the chest's coordinates in the death log opened {} holding '{}' (offered: '{}')",
+                        minecraft.screen == null ? "nothing" : minecraft.screen.getClass().getSimpleName(), chatBox(minecraft), offered);
+                shot(minecraft, "26_death_log_click_fills_command");
+                minecraft.setScreen(null);
+                next(10);
+            }
+            case 111 -> {
+                LOGGER.info("HARNESS the player stayed in place after the click in the death log: {}", minecraft.player.position().distanceTo(stoodAt) < 0.01);
+                step = 6;
+                next(2);
+            }
+            // ---- building off the chest
+            case 200 -> {
+                onServer(server, player -> {
+                    toCloseView(player, -4.0F);
+                    player.getInventory().setItem(0, new ItemStack(Items.STONE, 8));
+                    player.getInventory().selected = 0;
+                    player.connection.send(new ClientboundSetCarriedItemPacket(0));
+                    player.inventoryMenu.broadcastChanges();
+                });
+                minecraft.options.keyShift.setDown(true);
+                next(12);
+            }
+            case 201 -> {
+                buildOn(minecraft, -1.0, 0.45, 0.0);
+                buildOn(minecraft, 1.0, 0.45, 0.0);
+                buildOn(minecraft, 0.0, 0.0, 0.0);
+                next(10);
+            }
+            case 202 -> {
+                shot(minecraft, "readme_build");
+                onServer(server, player -> LOGGER.info("HARNESS blocks built off the sides and the bottom of the chest: {}, stone left in hand: {}, chest clear of blocks: {}",
+                        stoneAround(player), player.getInventory().getItem(0).getCount(), clearOfBlocks(grave(player))));
+                buildOn(minecraft, 0.0, 1.0, 0.0);
+                next(40);
+            }
+            case 203 -> {
+                shot(minecraft, "31_block_above_the_chest");
+                onServer(server, player -> {
+                    GraveEntity grave = grave(player);
+                    LOGGER.info("HARNESS with a block above as well: {} blocks, stone left: {}, chest clear of blocks: {}",
+                            stoneAround(player), player.getInventory().getItem(0).getCount(), clearOfBlocks(grave));
+                    grave.hurt(player.damageSources().playerAttack(player), 6.0F);
+                });
+                next(60);
+            }
+            case 204 -> {
+                shot(minecraft, "32_knocked_between_blocks");
+                minecraft.options.keyShift.setDown(false);
+                onServer(server, player -> {
+                    GraveEntity grave = grave(player);
+                    LOGGER.info("HARNESS after a hit between the blocks the chest is clear of blocks: {}, {} from home", clearOfBlocks(grave),
+                            String.format("%.2f", grave.position().distanceTo(grave.home())));
+                    BlockPos middle = BlockPos.containing(grave.home());
+                    for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-3, -3, -3), middle.offset(3, 5, 3))) {
+                        if (player.serverLevel().getBlockState(pos).is(Blocks.STONE)) {
+                            player.serverLevel().removeBlock(pos, false);
+                        }
+                    }
+                    player.getInventory().setItem(0, ItemStack.EMPTY);
+                });
+                step = 18;
+                next(260);
             }
             case 7 -> {
                 if (minecraft.player.isAlive() && minecraft.screen == null) {
@@ -251,6 +418,7 @@ public final class ScreenshotRun {
                     LOGGER.info("HARNESS after a hit the chest is {} blocks from home, the balloon box is at {}",
                             String.format("%.2f", grave.position().distanceTo(grave.home())), grave.balloonPart().getBoundingBox().getCenter());
                 });
+                step = 199;
                 next(300);
             }
             case 19 -> {
@@ -275,6 +443,8 @@ public final class ScreenshotRun {
             case 21 -> {
                 shot(minecraft, "10_window_not_enough_room");
                 onServer(server, player -> {
+                    DeathRecord death = DeathLogData.of(server).latestOf(player.getUUID());
+                    LOGGER.info("HARNESS the death log's status after taking only a part: {}", death == null ? null : death.status());
                     player.closeContainer();
                     Inventory inventory = player.getInventory();
                     for (int slot = 0; slot < GraveSlots.PLAYER_SLOTS; slot++) {
@@ -346,6 +516,21 @@ public final class ScreenshotRun {
                 shot(minecraft, "16_inventory_restored");
                 onServer(server, ScreenshotRun::verify);
                 next(20);
+            }
+            case 32 -> {
+                minecraft.setScreen(null);
+                onServer(server, player -> {
+                    DeathLogData log = DeathLogData.of(server);
+                    DeathRecord death = log.latestOf(player.getUUID());
+                    LOGGER.info("HARNESS the death log at the end: {} deaths, the latest is number {} with status {}",
+                            log.deathsOf(player.getUUID()).size(), death == null ? null : death.number(), death == null ? null : death.status());
+                    DeathLog.sendPage(player, 0, true);
+                });
+                next(10);
+            }
+            case 33 -> {
+                shot(minecraft, "27_death_log_after_everything_was_returned");
+                next(5);
             }
             default -> finish(minecraft, "DONE");
         }
@@ -473,6 +658,108 @@ public final class ScreenshotRun {
         GraveEntity grave = graves.get(0);
         LOGGER.info("HARNESS grave at {} for {}, player at {}", grave.position(), grave.getOwnerName(), player.position());
         return grave;
+    }
+
+    private static DeathLogScreen deathLog(Minecraft minecraft) {
+        if (!(minecraft.screen instanceof DeathLogScreen screen)) {
+            throw new IllegalStateException("the death log is not open, screen is " + minecraft.screen);
+        }
+        return screen;
+    }
+
+    /** Every piece of chat text that does something when clicked, oldest first. */
+    private static List<Style> chatLinks(Minecraft minecraft) {
+        List<Style> links = new ArrayList<>();
+        List<?> messages = new ArrayList<>((List<?>) readField(minecraft.gui.getChat(), "allMessages"));
+        for (int i = messages.size() - 1; i >= 0; i--) {
+            ((GuiMessage) messages.get(i)).content().visit((style, text) -> {
+                if (style.getClickEvent() != null) {
+                    links.add(style);
+                }
+                return java.util.Optional.empty();
+            }, Style.EMPTY);
+        }
+        return links;
+    }
+
+    /** What the chat box holds right now, or a note that it is not open. */
+    private static String chatBox(Minecraft minecraft) {
+        if (!(minecraft.screen instanceof ChatScreen chat)) {
+            return "(the chat is not open)";
+        }
+        return ((EditBox) readField(chat, "input")).getValue();
+    }
+
+    /** Moves the pointer over a link of the death log, or out of the way. */
+    private static void pointAt(Minecraft minecraft, DeathLogScreen.Link link) {
+        double scale = (double) minecraft.getWindow().getScreenWidth() / minecraft.getWindow().getGuiScaledWidth();
+        writeField(minecraft.mouseHandler, "xpos", link == null ? 2.0 : (link.x() + link.width() / 2.0) * scale);
+        writeField(minecraft.mouseHandler, "ypos", link == null ? 2.0 : (link.y() + link.height() / 2.0) * scale);
+    }
+
+    private static Object readField(Object target, String name) {
+        try {
+            Field field = findField(target.getClass(), name);
+            field.setAccessible(true);
+            return field.get(target);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("cannot read " + name, e);
+        }
+    }
+
+    private static void writeField(Object target, String name, double value) {
+        try {
+            Field field = findField(target.getClass(), name);
+            field.setAccessible(true);
+            field.setDouble(target, value);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("cannot write " + name, e);
+        }
+    }
+
+    private static Field findField(Class<?> type, String name) throws NoSuchFieldException {
+        for (Class<?> current = type; current != null; current = current.getSuperclass()) {
+            try {
+                return current.getDeclaredField(name);
+            } catch (NoSuchFieldException notHere) {
+                // look in the parent class
+            }
+        }
+        throw new NoSuchFieldException(name);
+    }
+
+    /**
+     * Uses the held block on the chest the way a sneaking player's click does, aimed at a spot of
+     * the chest's box: -1..1 across its width and depth, 0..1 up its height.
+     */
+    private static void buildOn(Minecraft minecraft, double across, double up, double deep) {
+        for (Entity entity : minecraft.level.entitiesForRendering()) {
+            if (entity instanceof GraveEntity chest) {
+                AABB box = chest.getBoundingBox();
+                Vec3 spot = new Vec3(
+                        (box.minX + box.maxX) / 2.0 + across * box.getXsize() / 2.0,
+                        box.minY + up * box.getYsize(),
+                        (box.minZ + box.maxZ) / 2.0 + deep * box.getZsize() / 2.0);
+                minecraft.gameMode.interactAt(minecraft.player, chest, new EntityHitResult(chest, spot), InteractionHand.MAIN_HAND);
+                return;
+            }
+        }
+        throw new IllegalStateException("the client does not see the chest");
+    }
+
+    private static int stoneAround(ServerPlayer player) {
+        BlockPos middle = BlockPos.containing(grave(player).home());
+        int count = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-3, -3, -3), middle.offset(3, 5, 3))) {
+            if (player.serverLevel().getBlockState(pos).is(Blocks.STONE)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static boolean clearOfBlocks(GraveEntity grave) {
+        return grave.level().noCollision(grave, grave.getBoundingBox().deflate(1.0E-4));
     }
 
     private static void pressTakeAll(Minecraft minecraft) {

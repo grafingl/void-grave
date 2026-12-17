@@ -77,7 +77,8 @@ public class GraveGameTests {
         helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, new AABB(death, death).inflate(16.0)).isEmpty(), "items were also dropped into the world");
         helper.assertTrue(grave.getX() == death.x && grave.getZ() == death.z, "the grave should keep the X and Z of the death");
         double lowest = level.getMinBuildHeight() + 1.0;
-        helper.assertTrue(grave.getY() >= lowest && grave.getY() <= lowest + 24.0, "the chest should hang at the bottom of the world (" + lowest + "), but is at " + grave.getY());
+        // Above the flat test world there is no land, so the chest may hang anywhere in the open-sky range.
+        helper.assertTrue(grave.getY() >= lowest && grave.getY() <= lowest + 24.0 + 48.0, "the chest should hang low over the bottom of the world (" + lowest + "), but is at " + grave.getY());
         helper.assertTrue(level.noCollision(GraveEntity.boundsAt(grave.position())), "the chest must not be inside blocks");
         helper.assertTrue(grave.home().equals(grave.position()), "a new chest rests at its home");
         helper.assertTrue(grave.selectedSlot() == 5, "the selected hotbar slot was not remembered");
@@ -335,13 +336,13 @@ public class GraveGameTests {
         helper.succeed();
     }
 
-    private static void standOn(ServerPlayer player, Vec3 ground) {
+    static void standOn(ServerPlayer player, Vec3 ground) {
         player.moveTo(ground.x, ground.y, ground.z);
         player.setOnGround(true);
     }
 
     /** Drops the player below the world and lets the void kill them. Returns the place of death. */
-    private static Vec3 fallIntoVoid(ServerPlayer player, Vec3 from) {
+    static Vec3 fallIntoVoid(ServerPlayer player, Vec3 from) {
         Vec3 death = new Vec3(from.x, player.level().getMinBuildHeight() - 90.0, from.z);
         player.setOnGround(false);
         player.moveTo(death.x, death.y, death.z);
@@ -349,7 +350,7 @@ public class GraveGameTests {
         return death;
     }
 
-    private static List<ItemStack> copyInventory(ServerPlayer player) {
+    static List<ItemStack> copyInventory(ServerPlayer player) {
         List<ItemStack> copies = new ArrayList<>();
         for (int slot = 0; slot < GraveSlots.PLAYER_SLOTS; slot++) {
             copies.add(player.getInventory().getItem(slot).copy());
@@ -357,7 +358,7 @@ public class GraveGameTests {
         return copies;
     }
 
-    private static int count(ServerPlayer player, Item item) {
+    static int count(ServerPlayer player, Item item) {
         int total = 0;
         for (int slot = 0; slot < GraveSlots.PLAYER_SLOTS; slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
@@ -368,11 +369,11 @@ public class GraveGameTests {
         return total;
     }
 
-    private static List<GraveEntity> gravesOf(GameTestHelper helper, ServerPlayer owner) {
+    static List<GraveEntity> gravesOf(GameTestHelper helper, ServerPlayer owner) {
         return new ArrayList<>(helper.getLevel().getEntities(ModContent.GRAVE.get(), grave -> grave.isOwner(owner)));
     }
 
-    private static GraveEntity onlyGraveOf(GameTestHelper helper, ServerPlayer owner) {
+    static GraveEntity onlyGraveOf(GameTestHelper helper, ServerPlayer owner) {
         List<GraveEntity> graves = gravesOf(helper, owner);
         helper.assertTrue(graves.size() == 1, "expected exactly one grave, found " + graves.size());
         return graves.get(0);

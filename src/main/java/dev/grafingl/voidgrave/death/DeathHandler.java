@@ -5,13 +5,13 @@ import dev.grafingl.voidgrave.ModContent;
 import dev.grafingl.voidgrave.grave.GraveEntity;
 import dev.grafingl.voidgrave.grave.GraveInventory;
 import dev.grafingl.voidgrave.grave.GraveSlots;
+import dev.grafingl.voidgrave.journal.DeathLog;
 import dev.grafingl.voidgrave.placement.GravePlacement;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -29,7 +29,8 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.slf4j.Logger;
 
 /**
- * Turns the items a player drops when dying in the void into a grave.
+ * Turns the items a player drops when dying in the void into a grave, and has every death of a
+ * player written into the death log.
  *
  * <p>The inventory layout is noted when the player dies; the stacks themselves are taken from the
  * game's own list of drops a moment later. That way the grave holds exactly what would otherwise
@@ -50,7 +51,11 @@ public final class DeathHandler {
             return;
         }
         PENDING.remove(player.getUUID());
-        if (player.isSpectator() || !isVoidDeath(player, event.getSource())) {
+        if (player.isSpectator()) {
+            return;
+        }
+        DeathLog.recordDeath(player, event.getSource());
+        if (!isVoidDeath(player, event.getSource())) {
             return;
         }
         Inventory inventory = player.getInventory();
@@ -69,6 +74,7 @@ public final class DeathHandler {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
+        DeathLog.removeFromDrops(event.getDrops());
         Snapshot snapshot = PENDING.remove(player.getUUID());
         if (snapshot == null) {
             return;
@@ -107,8 +113,7 @@ public final class DeathHandler {
             return;
         }
         event.getDrops().removeAll(dropped);
-        player.sendSystemMessage(Component.translatable("message.voidgrave.created",
-                grave.blockPosition().getX(), grave.blockPosition().getY(), grave.blockPosition().getZ()));
+        DeathLog.chestCreated(player, grave);
     }
 
     @SubscribeEvent

@@ -21,12 +21,32 @@ public final class GraveConfig {
             .translation("voidgrave.configuration.ageingMinutes")
             .defineInRange("ageingMinutes", 60, 0, 10080);
 
+    private static final ModConfigSpec.BooleanValue RANDOM_HEIGHT = BUILDER
+            .comment("Whether the chest appears at a random height: anywhere from the lowest spot up to just",
+                    "below the land above the place of death. When off, it always hangs at the lowest spot.")
+            .translation("voidgrave.configuration.randomHeight")
+            .define("randomHeight", true);
+
+    private static final ModConfigSpec.IntValue OPEN_SKY_RANGE = BUILDER
+            .comment("With randomHeight on and no land above or near the place of death: how many blocks above",
+                    "the lowest spot the chest may appear.")
+            .translation("voidgrave.configuration.openSkyRange")
+            .defineInRange("openSkyRange", 48, 0, 256);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private GraveConfig() {}
 
     public static int voidRiseBlocks() {
         return VOID_RISE_BLOCKS.get();
+    }
+
+    public static boolean randomHeight() {
+        return RANDOM_HEIGHT.get();
+    }
+
+    public static int openSkyRange() {
+        return OPEN_SKY_RANGE.get();
     }
 
     public static int ageingTicks() {

@@ -119,6 +119,18 @@ public final class GraveInventory implements Container {
         }
     }
 
+    /** How many items are inside in total, counting every stack in full. */
+    public int countItems() {
+        int total = 0;
+        for (ItemStack stack : this.slots) {
+            total += stack.getCount();
+        }
+        for (ItemStack stack : this.queuedExtras) {
+            total += stack.getCount();
+        }
+        return total;
+    }
+
     @Override
     public int getContainerSize() {
         return GraveSlots.CONTAINER_SIZE;

@@ -57,7 +57,9 @@ jobs:
       - name: Play through the scenario in a real client
         timeout-minutes: 25
         run: |
-          mkdir -p run-screenshots
+          mkdir -p run-screenshots/config
+          # The scenario films one fixed spot, so the chest must not pick a random height here.
+          printf 'randomHeight = false\n' > run-screenshots/config/voidgrave-common.toml
           printf 'onboardAccessibility:false\ntutorialStep:none\nlang:ru_ru\nrenderDistance:6\nsimulationDistance:5\nsoundCategory_master:0.0\nnarrator:0\nguiScale:3\npauseOnLostFocus:false\n' > run-screenshots/options.txt
           xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew jar runScreenshots --stacktrace
 

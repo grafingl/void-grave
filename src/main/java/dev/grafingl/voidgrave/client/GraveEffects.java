@@ -96,7 +96,7 @@ public final class GraveEffects {
 
     /** Height of the middle of the chest right now. */
     private static double chestY(GraveEntity grave) {
-        return grave.getY() + grave.lift(0.0F) + CHEST_MIDDLE;
+        return grave.getY() + grave.currentLift() + CHEST_MIDDLE;
     }
 
     /** 1 for everything, bigger numbers for fewer particles, 0 for none. */

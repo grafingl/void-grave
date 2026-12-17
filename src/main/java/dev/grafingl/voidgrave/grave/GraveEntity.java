@@ -2,10 +2,14 @@ package dev.grafingl.voidgrave.grave;
 
 import dev.grafingl.voidgrave.GraveConfig;
 import dev.grafingl.voidgrave.ModContent;
+import dev.grafingl.voidgrave.building.ChestBuilding;
 import dev.grafingl.voidgrave.client.GraveAim;
 import dev.grafingl.voidgrave.client.GraveEffects;
+import dev.grafingl.voidgrave.journal.ChestStatus;
+import dev.grafingl.voidgrave.journal.DeathLog;
 import dev.grafingl.voidgrave.menu.GraveMenu;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -92,6 +96,13 @@ public class GraveEntity extends Entity {
     private boolean settled;
     private boolean contentsChanged = true;
     private int ticksAway;
+    /** How many items the chest held when it was made, or -1 until that has been counted. */
+    private int itemsAtFirst = -1;
+    private ChestStatus reportedStatus = ChestStatus.WAITING;
+    /** The hover as it really is: the height the timing asks for, held back by blocks in the way. */
+    private float liftNow;
+    private float liftBefore;
+    private boolean liftKnown;
 
     // What follows is only used where the chest is drawn.
     private final RopeSimulation rope = new RopeSimulation();
@@ -113,6 +124,7 @@ public class GraveEntity extends Entity {
     public GraveEntity(EntityType<? extends GraveEntity> type, Level level) {
         super(type, level);
         this.setNoGravity(true);
+        this.blocksBuilding = true;
         this.balloon = new BalloonPart(this);
         this.parts = new PartEntity<?>[] {this.balloon};
         // The balloon's id must follow the chest's, on the server and on every client alike.
@@ -186,9 +198,58 @@ public class GraveEntity extends Entity {
         return start == NOT_STARTED ? -1.0F : (float) (this.level().getGameTime() - start) + partialTick;
     }
 
-    /** How far above its position the chest is right now because of the hover or the rise. */
+    /** How far above its position the chest is drawn because of the hover or the rise. */
     public float lift(float partialTick) {
-        return GraveAnimation.lift(this.ticksSinceRise(partialTick), this.level().getGameTime() + (double) partialTick, this.riseDistance());
+        return this.liftKnown ? Mth.lerp(partialTick, this.liftBefore, this.liftNow) : this.wantedLift();
+    }
+
+    /** How far above its position the chest is at this tick. Its hit box sits there. */
+    public float currentLift() {
+        return this.liftKnown ? this.liftNow : this.wantedLift();
+    }
+
+    private float wantedLift() {
+        return GraveAnimation.lift(this.ticksSinceRise(0.0F), this.level().getGameTime(), this.riseDistance());
+    }
+
+    /**
+     * Follows the hover, but not into blocks: where something was built above or below, the chest
+     * stops against it and waits for the hover to come back.
+     */
+    private void updateLift() {
+        float wanted = this.wantedLift();
+        this.liftBefore = this.liftKnown ? this.liftNow : wanted;
+        if (!this.liftKnown || this.noPhysics || this.ticksSinceRise(0.0F) < GraveAnimation.RISE_TICKS) {
+            this.liftNow = wanted;
+        } else {
+            double step = wanted - this.liftNow;
+            if (Math.abs(step) > 1.0E-5) {
+                this.liftNow += (float) Entity.collideBoundingBox(this, new Vec3(0.0, step, 0.0), this.getBoundingBox(), this.level(), List.of()).y;
+            }
+        }
+        this.liftKnown = true;
+    }
+
+    /** The space the chest takes up when it rests at home, in the middle of its hover. */
+    public AABB restingBox() {
+        Vec3 home = this.home();
+        double half = WIDTH / 2.0;
+        return new AABB(home.x - half, home.y, home.z - half, home.x + half, home.y + HEIGHT, home.z + half);
+    }
+
+    /** Game time at which the chest was made; its age and its darkening are counted from here. */
+    public long createdGameTime() {
+        return this.entityData.get(CREATED_TIME);
+    }
+
+    /** Ticks of game time until the chest is as dark as it gets, or 0 if it does not age. */
+    public int ageingTicks() {
+        return this.entityData.get(AGEING_TICKS);
+    }
+
+    @Nullable
+    public UUID ownerId() {
+        return this.ownerId;
     }
 
     /** How aged the chest looks, 0 for new to 1 for as dark as it gets. */
@@ -249,7 +310,7 @@ public class GraveEntity extends Entity {
     /** The hit box follows the hover and the rise, so aiming and hitting match what is seen. */
     @Override
     protected AABB makeBoundingBox() {
-        return super.makeBoundingBox().move(0.0, this.lift(0.0F), 0.0);
+        return super.makeBoundingBox().move(0.0, this.currentLift(), 0.0);
     }
 
     @Override
@@ -267,6 +328,7 @@ public class GraveEntity extends Entity {
         if (this.home == null) {
             this.home = this.position();
         }
+        this.updateLift();
         long now = this.level().getGameTime();
         long dissolveStart = this.entityData.get(DISSOLVE_START);
         if (dissolveStart != NOT_STARTED) {
@@ -294,6 +356,11 @@ public class GraveEntity extends Entity {
         }
         if (this.contentsChanged) {
             this.contentsChanged = false;
+            int items = this.contents.countItems();
+            if (this.itemsAtFirst < 0) {
+                this.itemsAtFirst = items;
+            }
+            this.report(items < this.itemsAtFirst ? ChestStatus.PARTIAL : ChestStatus.WAITING);
             if (this.contents.isEmpty()) {
                 if (this.isAnyViewerHoldingItems()) {
                     this.contentsChanged = true;
@@ -337,7 +404,7 @@ public class GraveEntity extends Entity {
                 Math.abs(moved.x - wanted.x) > 1.0E-6, Math.abs(moved.y - wanted.y) > 1.0E-6, Math.abs(moved.z - wanted.z) > 1.0E-6);
 
         double balloonX = this.getX() + this.physics.balloonOffsetX() + this.physics.balloonVx();
-        double balloonY = this.getY() + this.lift(0.0F) + this.physics.balloonOffsetY() + this.physics.balloonVy();
+        double balloonY = this.getY() + this.currentLift() + this.physics.balloonOffsetY() + this.physics.balloonVy();
         double balloonZ = this.getZ() + this.physics.balloonOffsetZ() + this.physics.balloonVz();
         this.physics.balloonMoved(!this.noPhysics && !this.level().noCollision(balloonBoxAt(balloonX, balloonY, balloonZ).deflate(0.1)));
         this.physics.settle();
@@ -357,7 +424,7 @@ public class GraveEntity extends Entity {
     /** Puts both hit boxes where the chest and the balloon are at this moment. */
     private void refreshBoxes(float balloonX, float balloonY, float balloonZ) {
         this.setBoundingBox(this.makeBoundingBox());
-        this.balloon.setPos(this.getX() + balloonX, this.getY() + this.lift(0.0F) + balloonY - BALLOON_BOX_DROP, this.getZ() + balloonZ);
+        this.balloon.setPos(this.getX() + balloonX, this.getY() + this.currentLift() + balloonY - BALLOON_BOX_DROP, this.getZ() + balloonZ);
     }
 
     private static AABB balloonBoxAt(double x, double y, double z) {
@@ -477,9 +544,38 @@ public class GraveEntity extends Entity {
         this.playSound(ModContent.SOUND_RISE.get(), 0.6F, 1.0F);
     }
 
+    /** Tells the owner's death log what has become of the chest, if that has changed. */
+    private void report(ChestStatus status) {
+        if (status != this.reportedStatus && this.ownerId != null && this.level() instanceof ServerLevel level) {
+            this.reportedStatus = status;
+            DeathLog.chestChanged(level.getServer(), this.ownerId, this.getUUID(), status);
+        }
+    }
+
+    @Override
+    public void remove(Entity.RemovalReason reason) {
+        if (reason.shouldDestroy() && !this.isDissolving()) {
+            this.report(ChestStatus.MISSING);
+        }
+        super.remove(reason);
+    }
+
     private void startDissolve() {
+        this.report(ChestStatus.RETURNED);
         this.entityData.set(DISSOLVE_START, this.level().getGameTime());
         this.playSound(ModContent.SOUND_DISSOLVE.get(), 0.8F, 1.0F);
+    }
+
+    /** Sneaking with a block in hand builds off the side that was aimed at instead of opening the chest. */
+    @Override
+    public InteractionResult interactAt(Player player, Vec3 aimedAt, InteractionHand hand) {
+        if (!this.isPickable() || !ChestBuilding.wantsToBuild(player, hand)) {
+            return InteractionResult.PASS;
+        }
+        if (player instanceof ServerPlayer serverPlayer) {
+            ChestBuilding.place(this, serverPlayer, hand, aimedAt);
+        }
+        return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
 
     @Override
@@ -507,6 +603,7 @@ public class GraveEntity extends Entity {
             this.lerpPositionAndRotationStep(this.lerpSteps, this.lerpX, this.lerpY, this.lerpZ, this.getYRot(), this.getXRot());
             this.lerpSteps--;
         }
+        this.updateLift();
         this.balloonBefore[0] = this.balloonNow[0];
         this.balloonBefore[1] = this.balloonNow[1];
         this.balloonBefore[2] = this.balloonNow[2];
@@ -644,6 +741,8 @@ public class GraveEntity extends Entity {
         tag.putFloat("RiseDistance", this.riseDistance());
         tag.putLong("RiseStart", this.entityData.get(RISE_START));
         tag.putBoolean("Settled", this.settled);
+        tag.putInt("ItemsAtFirst", this.itemsAtFirst);
+        tag.putString("Status", this.reportedStatus.name());
         tag.put("Items", this.contents.save(this.registryAccess()));
     }
 
@@ -664,6 +763,8 @@ public class GraveEntity extends Entity {
         this.entityData.set(RISE_DISTANCE, tag.getFloat("RiseDistance"));
         this.entityData.set(RISE_START, tag.contains("RiseStart", Tag.TAG_LONG) ? tag.getLong("RiseStart") : NOT_STARTED);
         this.settled = tag.getBoolean("Settled");
+        this.itemsAtFirst = tag.contains("ItemsAtFirst", Tag.TAG_INT) ? tag.getInt("ItemsAtFirst") : -1;
+        this.reportedStatus = ChestStatus.byName(tag.getString("Status"), ChestStatus.WAITING);
         this.contents.load(tag.getList("Items", Tag.TAG_COMPOUND), this.registryAccess());
         this.contentsChanged = true;
     }

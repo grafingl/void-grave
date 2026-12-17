@@ -1,15 +1,20 @@
 package dev.grafingl.voidgrave;
 
 import dev.grafingl.voidgrave.grave.GraveEntity;
+import dev.grafingl.voidgrave.journal.DeathLogItem;
 import dev.grafingl.voidgrave.menu.GraveMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Everything the mod adds to the game registries. */
@@ -17,6 +22,10 @@ public final class ModContent {
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, VoidGrave.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, VoidGrave.MOD_ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, VoidGrave.MOD_ID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(VoidGrave.MOD_ID);
+
+    public static final DeferredItem<DeathLogItem> DEATH_LOG = ITEMS.register("death_log",
+            () -> new DeathLogItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredHolder<EntityType<?>, EntityType<GraveEntity>> GRAVE = ENTITIES.register("grave",
             () -> EntityType.Builder.<GraveEntity>of(GraveEntity::new, MobCategory.MISC)
@@ -47,6 +56,14 @@ public final class ModContent {
         ENTITIES.register(modBus);
         MENUS.register(modBus);
         SOUNDS.register(modBus);
+        ITEMS.register(modBus);
+        modBus.addListener(ModContent::fillCreativeTabs);
+    }
+
+    private static void fillCreativeTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(DEATH_LOG.get());
+        }
     }
 
     private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {

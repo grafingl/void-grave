@@ -18,4 +18,17 @@ public final class VoidRise {
         double highest = Math.max(minBuildHeight + 1.0, maxBuildHeight - chestHeight - 1.0);
         return Math.min(y, highest);
     }
+
+    /**
+     * A height between the lowest spot and the land above it.
+     *
+     * @param lowest the lowest spot the chest could hang at
+     * @param ceiling Y of the underside of whatever is above
+     * @param chestHeight room the chest and its balloon need above their feet
+     * @param roll a random number from 0 (lowest) to 1 (right under the ceiling)
+     */
+    public static double randomY(double lowest, double ceiling, double chestHeight, double roll) {
+        double highest = ceiling - chestHeight - 1.0;
+        return highest <= lowest ? lowest : lowest + roll * (highest - lowest);
+    }
 }
