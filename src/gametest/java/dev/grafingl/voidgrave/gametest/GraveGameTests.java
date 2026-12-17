@@ -2,7 +2,6 @@ package dev.grafingl.voidgrave.gametest;
 
 import dev.grafingl.voidgrave.ModContent;
 import dev.grafingl.voidgrave.VoidGrave;
-import dev.grafingl.voidgrave.death.GroundTracker;
 import dev.grafingl.voidgrave.grave.GraveEntity;
 import dev.grafingl.voidgrave.grave.GraveSlots;
 import dev.grafingl.voidgrave.menu.GraveMenu;
@@ -26,9 +25,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -77,8 +76,10 @@ public class GraveGameTests {
         helper.assertTrue(grave.contents().extras().stream().allMatch(ItemStack::isEmpty), "no extra stacks were expected");
         helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, new AABB(death, death).inflate(16.0)).isEmpty(), "items were also dropped into the world");
         helper.assertTrue(grave.getX() == death.x && grave.getZ() == death.z, "the grave should keep the X and Z of the death");
-        helper.assertTrue(grave.getY() >= ground.y && grave.getY() <= ground.y + 16.0, "the grave should settle level with the ground the player fell from (" + ground.y + "), but is at " + grave.getY());
-        helper.assertTrue(level.noCollision(grave.getBoundingBox()), "the grave must not be inside blocks");
+        double lowest = level.getMinBuildHeight() + 1.0;
+        helper.assertTrue(grave.getY() >= lowest && grave.getY() <= lowest + 24.0, "the chest should hang at the bottom of the world (" + lowest + "), but is at " + grave.getY());
+        helper.assertTrue(level.noCollision(GraveEntity.boundsAt(grave.position())), "the chest must not be inside blocks");
+        helper.assertTrue(grave.home().equals(grave.position()), "a new chest rests at its home");
         helper.assertTrue(grave.selectedSlot() == 5, "the selected hotbar slot was not remembered");
 
         ServerPlayer finder = helper.makeMockServerPlayerInLevel();
@@ -258,10 +259,85 @@ public class GraveGameTests {
         helper.succeedWhen(() -> helper.assertTrue(grave.isRemoved(), "the emptied grave should fade away"));
     }
 
+    @GameTest(template = "room", timeoutTicks = 700)
+    public static void aHitKnocksTheChestAwayAndItComesHomeWithEverything(GameTestHelper helper) {
+        ServerPlayer owner = helper.makeMockServerPlayerInLevel();
+        Vec3 ground = helper.absoluteVec(new Vec3(4.5, 1.0, 4.5));
+        standOn(owner, ground);
+        owner.getInventory().setItem(0, new ItemStack(Items.DIAMOND, 12));
+        owner.getInventory().setItem(HEAD, new ItemStack(Items.GOLDEN_HELMET));
+        fallIntoVoid(owner, ground);
+        GraveEntity grave = onlyGraveOf(helper, owner);
+        Vec3 home = grave.home();
+        helper.assertTrue(grave.getParts() != null && grave.getParts().length == 1, "the balloon should be a part of its own");
+
+        // The chest only wakes up once a living player is near.
+        ServerPlayer visitor = helper.makeMockServerPlayerInLevel();
+        visitor.moveTo(home.x + 2.0, home.y, home.z, 90.0F, 0.0F);
+        helper.assertFalse(grave.hurt(visitor.damageSources().playerAttack(visitor), 6.0F), "a chest that has not risen yet cannot be hit");
+
+        helper.runAfterDelay(12, () -> {
+            helper.assertTrue(grave.isPickable(), "the chest should have started to rise");
+            helper.assertTrue(grave.hurt(visitor.damageSources().playerAttack(visitor), 6.0F), "a hit should be felt");
+        });
+        helper.runAfterDelay(18, () -> {
+            double moved = grave.position().distanceTo(home);
+            helper.assertTrue(moved > 0.3, "the hit should have sent the chest away, it moved " + moved);
+            helper.assertTrue(grave.home().equals(home), "being knocked about must not change where home is");
+            helper.assertTrue(grave.isAlive() && grave.contents().getItem(0).getCount() == 12, "a hit must not harm the chest or its items");
+            // Hit the balloon as well, and set off a blast right next to it.
+            helper.assertTrue(grave.balloonPart().hurt(visitor.damageSources().playerAttack(visitor), 4.0F), "a hit on the balloon should be felt");
+            helper.getLevel().explode(null, home.x + 1.5, home.y + 0.5, home.z, 3.0F, Level.ExplosionInteraction.NONE);
+        });
+        helper.runAfterDelay(26, () -> {
+            double moved = grave.position().distanceTo(home);
+            helper.assertTrue(moved > 0.3, "the blast should have thrown the chest, it is " + moved + " from home");
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(home, home).inflate(8.0), drop -> drop.getItem().is(Items.GOLDEN_HELMET)).isEmpty(), "nothing may fall out of the chest");
+
+            CompoundTag saved = new CompoundTag();
+            grave.save(saved);
+            GraveEntity loaded = (GraveEntity) EntityType.create(saved, helper.getLevel()).orElseThrow();
+            helper.assertTrue(loaded.home().equals(home), "home must survive saving while the chest is away from it");
+            helper.assertTrue(!loaded.position().equals(home), "the chest is saved where it currently is");
+        });
+        helper.runAfterDelay(30, () -> helper.succeedWhen(() -> {
+            helper.assertTrue(grave.position().equals(home), "the chest should come back to exactly where it settled, it is " + grave.position().distanceTo(home) + " away");
+            helper.assertTrue(grave.isAlive() && grave.contents().getItem(0).getCount() == 12 && grave.contents().getItem(HEAD).is(Items.GOLDEN_HELMET), "everything must still be inside");
+            GraveRestorer.Outcome outcome = GraveRestorer.takeAll(grave, visitor);
+            helper.assertTrue(outcome == GraveRestorer.Outcome.ALL_RESTORED, "take all should still work after all that: " + outcome);
+        }));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void ageIsKeptAndOnlyChangesTheLook(GameTestHelper helper) {
+        ServerPlayer owner = helper.makeMockServerPlayerInLevel();
+        Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        standOn(owner, ground);
+        ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE);
+        pickaxe.setDamageValue(40);
+        owner.getInventory().setItem(0, pickaxe);
+        fallIntoVoid(owner, ground);
+        GraveEntity grave = onlyGraveOf(helper, owner);
+        helper.assertTrue(grave.ageing() < 0.01F, "a new chest should look new, ageing is " + grave.ageing());
+
+        CompoundTag saved = new CompoundTag();
+        grave.save(saved);
+        int ticksUntilDark = saved.getInt("AgeingTicks");
+        helper.assertTrue(ticksUntilDark > 0, "ageing should be on by default");
+        saved.putLong("CreatedGameTime", helper.getLevel().getGameTime() - ticksUntilDark / 2);
+        GraveEntity halfAged = (GraveEntity) EntityType.create(saved, helper.getLevel()).orElseThrow();
+        helper.assertTrue(Math.abs(halfAged.ageing() - 0.5F) < 0.01F, "half the time should give half the ageing, got " + halfAged.ageing());
+        saved.putLong("CreatedGameTime", helper.getLevel().getGameTime() - ticksUntilDark * 10L);
+        GraveEntity old = (GraveEntity) EntityType.create(saved, helper.getLevel()).orElseThrow();
+        helper.assertTrue(old.ageing() == 1.0F, "ageing stops at its darkest, got " + old.ageing());
+        helper.assertTrue(ItemStack.matches(old.contents().getItem(0), pickaxe), "ageing must not touch the items");
+        grave.discard();
+        helper.succeed();
+    }
+
     private static void standOn(ServerPlayer player, Vec3 ground) {
         player.moveTo(ground.x, ground.y, ground.z);
         player.setOnGround(true);
-        GroundTracker.onPlayerTick(new PlayerTickEvent.Post(player));
     }
 
     /** Drops the player below the world and lets the void kill them. Returns the place of death. */

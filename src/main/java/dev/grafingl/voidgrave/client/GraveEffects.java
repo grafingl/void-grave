@@ -2,6 +2,7 @@ package dev.grafingl.voidgrave.client;
 
 import dev.grafingl.voidgrave.grave.GraveAnimation;
 import dev.grafingl.voidgrave.grave.GraveEntity;
+import dev.grafingl.voidgrave.grave.TetherPhysics;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
@@ -9,8 +10,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
 /**
- * Particles around a balloon chest. Runs on the client only, once per tick for chests near the
- * camera, and thins out with distance and with the player's particle setting.
+ * Particles around a balloon chest, always at the place the chest really is. Runs on the client
+ * only, once per tick for chests near the camera, and thins out with distance and with the
+ * player's particle setting.
  */
 public final class GraveEffects {
     private static final double MAX_DISTANCE_SQR = 64.0 * 64.0;
@@ -36,9 +38,9 @@ public final class GraveEffects {
         Level level = grave.level();
         RandomSource random = grave.getRandom();
         int age = grave.tickCount;
-        double x = grave.getX() + GraveAnimation.driftX(age);
-        double z = grave.getZ() + GraveAnimation.driftZ(age);
-        double y = chestY(grave, age, sinceRise);
+        double x = grave.getX();
+        double z = grave.getZ();
+        double y = chestY(grave);
 
         float sinceDissolve = grave.ticksSinceDissolve(0.0F);
         if (sinceDissolve >= 0.0F) {
@@ -49,7 +51,7 @@ public final class GraveEffects {
             if (arrivedJustNow) {
                 ring(level, x, y, z, 18 / thinning, 0.13);
             }
-            idle(level, random, x, y, z, age, thinning);
+            idle(level, random, x, y, z, age, thinning, grave.ageing());
         }
     }
 
@@ -61,10 +63,9 @@ public final class GraveEffects {
         }
         Level level = grave.level();
         RandomSource random = grave.getRandom();
-        int age = grave.tickCount;
-        double x = grave.getX() + GraveAnimation.driftX(age);
-        double z = grave.getZ() + GraveAnimation.driftZ(age);
-        double y = chestY(grave, age, grave.ticksSinceRise(0.0F)) + 0.3;
+        double x = grave.getX();
+        double z = grave.getZ();
+        double y = chestY(grave) + 0.3;
         for (int i = 0; i < 24 / thinning; i++) {
             double angle = random.nextDouble() * Mth.TWO_PI;
             double speed = 0.05 + random.nextDouble() * 0.12;
@@ -78,10 +79,24 @@ public final class GraveEffects {
         }
     }
 
+    /** A few chips flying off when something hits the chest hard. */
+    public static void knocked(GraveEntity grave) {
+        int thinning = thinning(grave);
+        if (thinning == 0) {
+            return;
+        }
+        Level level = grave.level();
+        RandomSource random = grave.getRandom();
+        double y = chestY(grave);
+        for (int i = 0; i < 8 / thinning; i++) {
+            level.addParticle(ParticleTypes.CRIT, grave.getX(), y, grave.getZ(),
+                    (random.nextDouble() - 0.5) * 0.6, random.nextDouble() * 0.4, (random.nextDouble() - 0.5) * 0.6);
+        }
+    }
+
     /** Height of the middle of the chest right now. */
-    private static double chestY(GraveEntity grave, int age, float sinceRise) {
-        return grave.getY() + GraveAnimation.HOVER_BASE + GraveAnimation.hover(age, sinceRise)
-                + GraveAnimation.riseOffset(sinceRise, grave.riseDistance()) + CHEST_MIDDLE;
+    private static double chestY(GraveEntity grave) {
+        return grave.getY() + grave.lift(0.0F) + CHEST_MIDDLE;
     }
 
     /** 1 for everything, bigger numbers for fewer particles, 0 for none. */
@@ -123,17 +138,22 @@ public final class GraveEffects {
         }
     }
 
-    private static void idle(Level level, RandomSource random, double x, double y, double z, int age, int thinning) {
-        if (age % (6 * thinning) == 0) {
+    /** Quiet sparkles while the chest waits; an old, darkened chest sparkles less and smokes a little. */
+    private static void idle(Level level, RandomSource random, double x, double y, double z, int age, int thinning, float ageing) {
+        int slower = ageing > 0.66F ? 3 : ageing > 0.33F ? 2 : 1;
+        if (age % (6 * thinning * slower) == 0) {
             float angle = age * 0.07F;
             level.addParticle(ParticleTypes.WAX_OFF, x + Mth.cos(angle) * ORBIT_RADIUS, y + Mth.sin(age * 0.05F) * 0.3, z + Mth.sin(angle) * ORBIT_RADIUS, 0.0, 1.0, 0.0);
         }
-        if (age % (9 * thinning) == 0) {
+        if (age % (9 * thinning * slower) == 0) {
             double angle = random.nextDouble() * Mth.TWO_PI;
             double radius = 0.45 + random.nextDouble() * 0.45;
             level.addParticle(ParticleTypes.GLOW, x + Math.cos(angle) * radius, y - 0.3 + random.nextDouble() * 0.5, z + Math.sin(angle) * radius, 0.0, 0.03, 0.0);
         }
-        if (age % PULSE_PERIOD == 0) {
+        if (ageing > 0.5F && age % (25 * thinning) == 0) {
+            level.addParticle(ParticleTypes.SMOKE, x + (random.nextDouble() - 0.5) * 0.5, y + 0.3, z + (random.nextDouble() - 0.5) * 0.5, 0.0, 0.02, 0.0);
+        }
+        if (age % PULSE_PERIOD == 0 && ageing < 0.9F) {
             ring(level, x, y - 0.1, z, 12 / thinning, 0.06);
         }
     }
@@ -142,7 +162,7 @@ public final class GraveEffects {
         for (int i = 0; i < Math.max(1, 3 / thinning); i++) {
             double dx = (random.nextDouble() - 0.5) * 0.8;
             double dz = (random.nextDouble() - 0.5) * 0.8;
-            double height = random.nextBoolean() ? random.nextDouble() * 0.6 - 0.3 : GraveAnimation.BALLOON_HEIGHT - CHEST_MIDDLE + random.nextDouble() * 0.6 - 0.3;
+            double height = random.nextBoolean() ? random.nextDouble() * 0.6 - 0.3 : TetherPhysics.REST_HEIGHT - CHEST_MIDDLE + random.nextDouble() * 0.6 - 0.3;
             level.addParticle(ParticleTypes.GLOW, x + dx, y + height, z + dz, dx * 0.05, 0.05 + random.nextDouble() * 0.05, dz * 0.05);
         }
     }

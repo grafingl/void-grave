@@ -20,7 +20,9 @@
   "voidgrave.configuration.section.voidgrave.common.toml": "Void Grave",
   "voidgrave.configuration.section.voidgrave.common.toml.title": "Void Grave",
   "voidgrave.configuration.voidRiseBlocks": "Rise above the place of death (blocks)",
-  "voidgrave.configuration.voidRiseBlocks.tooltip": "How many blocks above the place of death the chest settles after a death in the void.",
-  "voidgrave.configuration.liftToLastGround": "Lift to where the player stood",
-  "voidgrave.configuration.liftToLastGround.tooltip": "If the chest would end up below the ground the player last stood on, lift it to that height."
+  "voidgrave.configuration.voidRiseBlocks.tooltip": "How many blocks above the place of death the chest settles after a death in the void. A player who falls out of the world dies below it, so the chest usually ends up on the lowest layer where blocks can be placed.",
+  "subtitles.voidgrave.grave.chest_hit": "Balloon chest hit",
+  "subtitles.voidgrave.grave.balloon_hit": "Balloon bumped",
+  "voidgrave.configuration.ageingMinutes": "Minutes until a chest has gone dark",
+  "voidgrave.configuration.ageingMinutes.tooltip": "Minutes of game time until a chest that nobody emptied has turned as dark as it gets. Only the look changes. 0 turns ageing off."
 }

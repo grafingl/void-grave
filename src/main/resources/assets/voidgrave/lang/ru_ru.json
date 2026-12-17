@@ -1,6 +1,6 @@
 {
   "entity.voidgrave.grave": "Сундук на шарике",
-  "entity.voidgrave.grave.named": "Сундук игрока %s",
+  "entity.voidgrave.grave.named": "Сундук %s",
   "container.voidgrave.grave": "Сундук на шарике",
   "gui.voidgrave.take_all": "Забрать всё",
   "gui.voidgrave.owner": "Владелец: %s",
@@ -20,7 +20,9 @@
   "voidgrave.configuration.section.voidgrave.common.toml": "Void Grave",
   "voidgrave.configuration.section.voidgrave.common.toml.title": "Void Grave",
   "voidgrave.configuration.voidRiseBlocks": "Подъём над местом смерти (блоков)",
-  "voidgrave.configuration.voidRiseBlocks.tooltip": "На сколько блоков выше места смерти в бездне появляется сундук.",
-  "voidgrave.configuration.liftToLastGround": "Поднимать до места, где стоял игрок",
-  "voidgrave.configuration.liftToLastGround.tooltip": "Если сундук оказался бы ниже земли, на которой игрок стоял последний раз, поднять его до этой высоты."
+  "voidgrave.configuration.voidRiseBlocks.tooltip": "На сколько блоков выше места смерти в бездне появляется сундук. Игрок, выпавший из мира, умирает ниже его границы, поэтому обычно сундук оказывается на самом нижнем слое, где можно ставить блоки.",
+  "subtitles.voidgrave.grave.chest_hit": "Удар по сундуку",
+  "subtitles.voidgrave.grave.balloon_hit": "Удар по шарику",
+  "voidgrave.configuration.ageingMinutes": "Минут до полного потемнения",
+  "voidgrave.configuration.ageingMinutes.tooltip": "Сколько минут игрового времени проходит, пока сундук, из которого не забрали вещи, не потемнеет до конца. Меняется только вид. 0 отключает старение."
 }

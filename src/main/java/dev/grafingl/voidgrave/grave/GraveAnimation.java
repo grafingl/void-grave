@@ -3,9 +3,10 @@ package dev.grafingl.voidgrave.grave;
 import net.minecraft.util.Mth;
 
 /**
- * Timing and motion of the balloon chest. Everything is a function of elapsed game ticks, so the
- * motion looks the same at any frame rate and the server never has to move the entity for it.
- * The renderer and the particles both read from here, so they always agree on where things are.
+ * Timing of everything about the balloon chest that follows a fixed course: the rise out of the
+ * void, the hover, fading in and out, the lid, the ageing. All of it is a function of game time,
+ * so it looks the same at any frame rate and the server and every client agree on it without
+ * sending anything. Knocks and swings are not here; those are physics.
  */
 public final class GraveAnimation {
     /** How long the balloon takes to pull the chest up out of the void. */
@@ -14,14 +15,12 @@ public final class GraveAnimation {
     public static final int MATERIALIZE_TICKS = 24;
     /** How long an emptied chest takes to fade away. */
     public static final int DISSOLVE_TICKS = 30;
-    /** Height of the chest's underside above the entity's feet when the hover is at its middle. */
-    public static final float HOVER_BASE = 0.6F;
     /** The hover moves this far up and down from its middle: one block in total. */
     public static final float HOVER_AMPLITUDE = 0.5F;
-    /** From the chest's underside to the middle of the balloon, in blocks. */
-    public static final float BALLOON_HEIGHT = 2.25F;
     /** How far the lid swings open. */
     public static final float LID_OPEN_ANGLE = 55.0F * Mth.DEG_TO_RAD;
+
+    private static final double HOVER_SPEED = 0.07;
 
     private GraveAnimation() {}
 
@@ -30,10 +29,20 @@ public final class GraveAnimation {
         return Mth.clamp(ticksSinceRise / RISE_TICKS, 0.0F, 1.0F);
     }
 
-    /** Vertical offset during the rise: starts {@code distance} below and eases to zero. */
-    public static float riseOffset(float ticksSinceRise, float distance) {
-        float left = 1.0F - riseProgress(ticksSinceRise);
-        return -distance * left * left * left;
+    /**
+     * How far above its resting place the chest is right now: far below while it waits or rises,
+     * then gently up and down with the hover.
+     *
+     * @param ticksSinceRise negative while the chest still waits below
+     * @param gameTime the world's game time, with the partial tick added when drawing
+     */
+    public static float lift(float ticksSinceRise, double gameTime, float riseDistance) {
+        if (ticksSinceRise < 0.0F) {
+            return -riseDistance;
+        }
+        float progress = riseProgress(ticksSinceRise);
+        float left = 1.0F - progress;
+        return (float) Math.sin(gameTime * HOVER_SPEED) * HOVER_AMPLITUDE * progress - riseDistance * left * left * left;
     }
 
     /** 0 when the chest starts to appear, 1 when it is fully there. */
@@ -51,43 +60,31 @@ public final class GraveAnimation {
         return 2.2F * dissolve * dissolve;
     }
 
-    /** The hover. It fades in with the rise so the chest settles into it without a jump. */
-    public static float hover(float age, float ticksSinceRise) {
-        return Mth.sin(age * 0.07F) * HOVER_AMPLITUDE * riseProgress(ticksSinceRise);
-    }
-
-    /** How far the balloon leans away from straight up, sideways, in radians. The chest hangs along the same line. */
-    public static float swingX(float age) {
-        return 0.085F * Mth.sin(age * 0.043F) + 0.04F * Mth.sin(age * 0.117F + 1.3F);
-    }
-
-    /** The same lean, front to back. */
-    public static float swingZ(float age) {
-        return 0.075F * Mth.cos(age * 0.037F + 0.7F) + 0.035F * Mth.sin(age * 0.101F);
-    }
-
-    /** The swing is wider while the chest is being pulled up and calms down once it has arrived. */
-    public static float swingScale(float ticksSinceRise) {
-        return 1.0F + 1.6F * (1.0F - riseProgress(ticksSinceRise));
-    }
-
-    /** A slow sideways drift of the whole thing, in blocks, as if carried by a light breeze. */
-    public static float driftX(float age) {
-        return 0.07F * Mth.sin(age * 0.043F + 0.9F);
-    }
-
-    public static float driftZ(float age) {
-        return 0.06F * Mth.cos(age * 0.037F + 1.6F);
-    }
-
-    /** A slow turn with a gentle back-and-forth on top, in degrees. */
+    /** The chest turns slowly from side to side as it hangs, in degrees. */
     public static float yawDegrees(float age) {
-        return age * 0.35F + 14.0F * Mth.sin(age * 0.021F);
+        return 20.0F * Mth.sin(age * 0.021F) + 9.0F * Mth.sin(age * 0.0133F + 2.0F);
+    }
+
+    /** A light breeze nudging the balloon sideways even when nothing else moves, in blocks. */
+    public static float breezeX(float age) {
+        return 0.06F * Mth.sin(age * 0.043F) + 0.03F * Mth.sin(age * 0.117F + 1.3F);
+    }
+
+    public static float breezeZ(float age) {
+        return 0.05F * Mth.cos(age * 0.037F + 0.7F) + 0.025F * Mth.sin(age * 0.101F);
     }
 
     /** Lid angle in radians for an opening that is {@code open} (0..1) of the way done. */
     public static float lidAngle(float open) {
         return LID_OPEN_ANGLE * smooth(Mth.clamp(open, 0.0F, 1.0F));
+    }
+
+    /** How aged the chest looks, 0 for new to 1 for as dark as it gets. */
+    public static float ageing(long createdGameTime, long gameTime, int ticksUntilDark) {
+        if (ticksUntilDark <= 0) {
+            return 0.0F;
+        }
+        return Mth.clamp((float) (gameTime - createdGameTime) / ticksUntilDark, 0.0F, 1.0F);
     }
 
     private static float smooth(float t) {

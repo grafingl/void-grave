@@ -86,7 +86,7 @@ public final class DeathHandler {
         }
 
         ServerLevel level = player.serverLevel();
-        Vec3 where = GravePlacement.forVoidDeath(level, snapshot.position(), GroundTracker.lastGroundY(player));
+        Vec3 where = GravePlacement.forVoidDeath(level, snapshot.position());
         GraveEntity grave = new GraveEntity(ModContent.GRAVE.get(), level);
         grave.setPos(where);
         grave.setUp(player, snapshot.position(), snapshot.selectedSlot());

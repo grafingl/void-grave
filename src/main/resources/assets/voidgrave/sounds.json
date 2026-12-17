@@ -1,34 +1,110 @@
 {
   "grave.inflate": {
     "subtitle": "subtitles.voidgrave.grave.inflate",
-    "sounds": [{"name": "minecraft:entity.puffer_fish.blow_up", "type": "event", "volume": 0.8, "pitch": 0.9}]
+    "sounds": [
+      {
+        "name": "minecraft:entity.puffer_fish.blow_up",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.9
+      }
+    ]
   },
   "grave.rise": {
     "subtitle": "subtitles.voidgrave.grave.rise",
-    "sounds": [{"name": "minecraft:block.conduit.activate", "type": "event", "volume": 0.6}]
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.activate",
+        "type": "event",
+        "volume": 0.6
+      }
+    ]
   },
   "grave.settle": {
     "subtitle": "subtitles.voidgrave.grave.settle",
-    "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "volume": 1.0, "pitch": 0.9}]
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ]
   },
   "grave.open": {
     "subtitle": "subtitles.voidgrave.grave.open",
-    "sounds": [{"name": "minecraft:block.chest.open", "type": "event", "volume": 0.7, "pitch": 1.25}]
+    "sounds": [
+      {
+        "name": "minecraft:block.chest.open",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.25
+      }
+    ]
   },
   "grave.close": {
     "subtitle": "subtitles.voidgrave.grave.close",
-    "sounds": [{"name": "minecraft:block.chest.close", "type": "event", "volume": 0.7, "pitch": 1.25}]
+    "sounds": [
+      {
+        "name": "minecraft:block.chest.close",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.25
+      }
+    ]
   },
   "grave.restore": {
     "subtitle": "subtitles.voidgrave.grave.restore",
-    "sounds": [{"name": "minecraft:block.enchantment_table.use", "type": "event", "volume": 0.9}]
+    "sounds": [
+      {
+        "name": "minecraft:block.enchantment_table.use",
+        "type": "event",
+        "volume": 0.9
+      }
+    ]
   },
   "grave.partial": {
     "subtitle": "subtitles.voidgrave.grave.partial",
-    "sounds": [{"name": "minecraft:entity.allay.item_taken", "type": "event", "volume": 0.8, "pitch": 0.8}]
+    "sounds": [
+      {
+        "name": "minecraft:entity.allay.item_taken",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
   },
   "grave.dissolve": {
     "subtitle": "subtitles.voidgrave.grave.dissolve",
-    "sounds": [{"name": "minecraft:entity.puffer_fish.blow_out", "type": "event", "volume": 0.8, "pitch": 1.1}]
+    "sounds": [
+      {
+        "name": "minecraft:entity.puffer_fish.blow_out",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "grave.chest_hit": {
+    "subtitle": "subtitles.voidgrave.grave.chest_hit",
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "grave.balloon_hit": {
+    "subtitle": "subtitles.voidgrave.grave.balloon_hit",
+    "sounds": [
+      {
+        "name": "minecraft:block.wool.hit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.4
+      }
+    ]
   }
 }

@@ -21,10 +21,10 @@ public final class ModContent {
     public static final DeferredHolder<EntityType<?>, EntityType<GraveEntity>> GRAVE = ENTITIES.register("grave",
             () -> EntityType.Builder.<GraveEntity>of(GraveEntity::new, MobCategory.MISC)
                     .sized(GraveEntity.WIDTH, GraveEntity.HEIGHT)
-                    .nameTagOffset(GraveEntity.NAME_TAG_HEIGHT)
                     .fireImmune()
                     .clientTrackingRange(10)
-                    .updateInterval(20)
+                    .updateInterval(1)
+                    .setShouldReceiveVelocityUpdates(false)
                     .build("grave"));
 
     public static final DeferredHolder<MenuType<?>, MenuType<GraveMenu>> GRAVE_MENU = MENUS.register("grave",
@@ -38,6 +38,8 @@ public final class ModContent {
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_RESTORE = sound("grave.restore");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_PARTIAL = sound("grave.partial");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_DISSOLVE = sound("grave.dissolve");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_CHEST_HIT = sound("grave.chest_hit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_BALLOON_HIT = sound("grave.balloon_hit");
 
     private ModContent() {}
 
