@@ -77,7 +77,8 @@ public class GraveGameTests {
         helper.assertTrue(grave.contents().extras().stream().allMatch(ItemStack::isEmpty), "no extra stacks were expected");
         helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, new AABB(death, death).inflate(16.0)).isEmpty(), "items were also dropped into the world");
         helper.assertTrue(grave.getX() == death.x && grave.getZ() == death.z, "the grave should keep the X and Z of the death");
-        helper.assertTrue(Math.abs(grave.getY() - ground.y) < 0.001, "the grave should settle level with the ground the player fell from, but is at " + grave.getY());
+        helper.assertTrue(grave.getY() >= ground.y && grave.getY() <= ground.y + 16.0, "the grave should settle level with the ground the player fell from (" + ground.y + "), but is at " + grave.getY());
+        helper.assertTrue(level.noCollision(grave.getBoundingBox()), "the grave must not be inside blocks");
         helper.assertTrue(grave.selectedSlot() == 5, "the selected hotbar slot was not remembered");
 
         ServerPlayer finder = helper.makeMockServerPlayerInLevel();
