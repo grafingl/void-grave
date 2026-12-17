@@ -99,6 +99,8 @@ public class JournalGameTests {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
         GraveGameTests.standOn(player, ground);
+        // Come back to life right here, where the test can see what lies on the ground.
+        player.setRespawnPosition(Level.OVERWORLD, BlockPos.containing(ground), 0.0F, true, false);
         helper.assertTrue(sheets(player) == 0, "nobody starts with a death log");
 
         player.hurt(player.damageSources().genericKill(), Float.MAX_VALUE);

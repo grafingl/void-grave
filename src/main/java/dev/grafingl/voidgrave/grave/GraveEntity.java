@@ -329,6 +329,9 @@ public class GraveEntity extends Entity {
             this.home = this.position();
         }
         this.updateLift();
+        // The hit box takes the new height before anything moves the chest sideways, so that a
+        // sideways move is checked against where the chest really is.
+        this.setBoundingBox(this.makeBoundingBox());
         long now = this.level().getGameTime();
         long dissolveStart = this.entityData.get(DISSOLVE_START);
         if (dissolveStart != NOT_STARTED) {
@@ -410,6 +413,9 @@ public class GraveEntity extends Entity {
         this.physics.settle();
 
         if (this.physics.isResting()) {
+            // The last hair's breadth home is not a move that could bump into anything: the hover
+            // gives way by the same amount, so the chest stays where it is and the hover catches up.
+            this.liftNow += (float) (this.getY() - home.y);
             this.setPos(home);
             this.ticksAway = 0;
             this.noPhysics = false;
