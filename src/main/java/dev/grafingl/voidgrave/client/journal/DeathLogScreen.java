@@ -55,6 +55,7 @@ public final class DeathLogScreen extends Screen {
     private static final int LINE = 10;
     private static final int FOOTER_Y = 208;
     private static final int MARKER = 5;
+    private static final int HINT_WIDTH = 130;
 
     private static final int INK = 0x3B2A1A;
     private static final int HEADING_INK = 0x6B1F14;
@@ -289,7 +290,8 @@ public final class DeathLogScreen extends Screen {
             this.drawText(graphics, link.text(), link.x(), link.y(), link == hovered ? LINK_INK_HOVERED : LINK_INK, link.scale());
         }
         if (hovered != null) {
-            graphics.renderTooltip(this.font, Component.translatable("voidgrave.journal.click_hint"), mouseX, mouseY);
+            // Kept narrow so that the hint sits beside the pointer instead of covering the lines around it.
+            graphics.renderTooltip(this.font, this.font.split(Component.translatable("voidgrave.journal.click_hint"), HINT_WIDTH), mouseX, mouseY);
         }
     }
 

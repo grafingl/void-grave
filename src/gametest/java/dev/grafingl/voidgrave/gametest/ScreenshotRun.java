@@ -308,8 +308,8 @@ public final class ScreenshotRun {
             }
             case 202 -> {
                 shot(minecraft, "readme_build");
-                onServer(server, player -> LOGGER.info("HARNESS blocks built off the sides and the bottom of the chest: {}, stone left in hand: {}, chest clear of blocks: {}",
-                        stoneAround(player), player.getInventory().getItem(0).getCount(), clearOfBlocks(grave(player))));
+                onServer(server, player -> LOGGER.info("HARNESS blocks built off the sides and the bottom of the chest: {}, stone left in hand: {}, chest clear of blocks: {} (the server sees {} in hand, sneaking: {})",
+                        stoneAround(player), player.getInventory().getItem(0).getCount(), clearOfBlocks(grave(player)), player.getMainHandItem(), player.isShiftKeyDown()));
                 buildOn(minecraft, 0.0, 1.0, 0.0);
                 next(40);
             }
@@ -740,7 +740,10 @@ public final class ScreenshotRun {
                         (box.minX + box.maxX) / 2.0 + across * box.getXsize() / 2.0,
                         box.minY + up * box.getYsize(),
                         (box.minZ + box.maxZ) / 2.0 + deep * box.getZsize() / 2.0);
-                minecraft.gameMode.interactAt(minecraft.player, chest, new EntityHitResult(chest, spot), InteractionHand.MAIN_HAND);
+                minecraft.player.input.shiftKeyDown = true;
+                Object result = minecraft.gameMode.interactAt(minecraft.player, chest, new EntityHitResult(chest, spot), InteractionHand.MAIN_HAND);
+                LOGGER.info("HARNESS sneak-click on the chest at {} with {} in hand, sneaking: {}, the client says {}",
+                        spot.subtract(chest.position()), minecraft.player.getMainHandItem(), minecraft.player.isShiftKeyDown(), result);
                 return;
             }
         }
