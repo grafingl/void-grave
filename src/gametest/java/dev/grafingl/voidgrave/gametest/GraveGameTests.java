@@ -7,7 +7,9 @@ import dev.grafingl.voidgrave.grave.GraveSlots;
 import dev.grafingl.voidgrave.menu.GraveMenu;
 import dev.grafingl.voidgrave.restore.GraveRestorer;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -16,6 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -24,6 +27,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -38,12 +42,14 @@ public class GraveGameTests {
     private static final int HEAD = GraveSlots.ARMOR_START + 3;
     private static final int CHEST = GraveSlots.ARMOR_START + 2;
     private static final int STAY_CHECK_TICKS = 50;
+    private static final TicketType<ChunkPos> KEEP_TICKING = TicketType.create("voidgrave_test", Comparator.comparingLong(ChunkPos::toLong));
 
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void voidDeathKeepsEverySlotAndTakeAllRestoresIt(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer owner = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        keepTicking(helper.getLevel(), ground);
         standOn(owner, ground);
 
         Inventory inventory = owner.getInventory();
@@ -115,6 +121,7 @@ public class GraveGameTests {
     public static void fullInventoryLosesNothing(GameTestHelper helper) {
         ServerPlayer owner = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        keepTicking(helper.getLevel(), ground);
         standOn(owner, ground);
         for (int slot = 0; slot < GraveSlots.PLAYER_SLOTS; slot++) {
             owner.getInventory().setItem(slot, new ItemStack(Items.DIAMOND, slot + 1));
@@ -148,6 +155,7 @@ public class GraveGameTests {
     public static void graveSurvivesSavingAndLoading(GameTestHelper helper) {
         ServerPlayer owner = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        keepTicking(helper.getLevel(), ground);
         standOn(owner, ground);
         owner.getInventory().setItem(3, new ItemStack(Items.GOLDEN_APPLE, 5));
         owner.getInventory().setItem(HEAD, new ItemStack(Items.TURTLE_HELMET));
@@ -176,6 +184,7 @@ public class GraveGameTests {
         ServerLevel level = helper.getLevel();
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        keepTicking(helper.getLevel(), ground);
         standOn(player, ground);
         player.getInventory().setItem(0, new ItemStack(Items.EMERALD, 9));
         player.hurt(player.damageSources().genericKill(), Float.MAX_VALUE);
@@ -209,6 +218,7 @@ public class GraveGameTests {
         ServerLevel level = helper.getLevel();
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        keepTicking(helper.getLevel(), ground);
         standOn(player, ground);
         ItemStack cursed = new ItemStack(Items.GOLDEN_SWORD);
         cursed.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.VANISHING_CURSE), 1);
@@ -237,6 +247,7 @@ public class GraveGameTests {
     public static void menuOnlyGivesItemsOut(GameTestHelper helper) {
         ServerPlayer owner = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        keepTicking(helper.getLevel(), ground);
         standOn(owner, ground);
         owner.getInventory().setItem(2, new ItemStack(Items.IRON_INGOT, 20));
         fallIntoVoid(owner, ground);
@@ -264,6 +275,7 @@ public class GraveGameTests {
     public static void aHitKnocksTheChestAwayAndItComesHomeWithEverything(GameTestHelper helper) {
         ServerPlayer owner = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(4.5, 1.0, 4.5));
+        keepTicking(helper.getLevel(), ground);
         standOn(owner, ground);
         owner.getInventory().setItem(0, new ItemStack(Items.DIAMOND, 12));
         owner.getInventory().setItem(HEAD, new ItemStack(Items.GOLDEN_HELMET));
@@ -313,6 +325,7 @@ public class GraveGameTests {
     public static void ageIsKeptAndOnlyChangesTheLook(GameTestHelper helper) {
         ServerPlayer owner = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        keepTicking(helper.getLevel(), ground);
         standOn(owner, ground);
         ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE);
         pickaxe.setDamageValue(40);
@@ -334,6 +347,16 @@ public class GraveGameTests {
         helper.assertTrue(ItemStack.matches(old.contents().getItem(0), pickaxe), "ageing must not touch the items");
         grave.discard();
         helper.succeed();
+    }
+
+    /**
+     * Keeps the chunks around a spot running for the rest of the test run. The test server stops
+     * a chunk as soon as any test in it has finished, and a chest in a stopped chunk freezes in
+     * mid-air, whatever it was doing.
+     */
+    static void keepTicking(ServerLevel level, Vec3 spot) {
+        ChunkPos chunk = new ChunkPos(BlockPos.containing(spot));
+        level.getChunkSource().addRegionTicket(KEEP_TICKING, chunk, 3, chunk);
     }
 
     static void standOn(ServerPlayer player, Vec3 ground) {

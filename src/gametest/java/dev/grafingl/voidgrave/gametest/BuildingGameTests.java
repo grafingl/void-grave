@@ -45,7 +45,7 @@ public class BuildingGameTests {
         ServerPlayer builder = helper.makeMockServerPlayerInLevel();
         // High above everything and off the block grid on purpose.
         Vec3 spot = helper.absoluteVec(new Vec3(0.37, 30.3, 0.61));
-        keepTicking(level, spot, true);
+        GraveGameTests.keepTicking(level, spot);
         GraveEntity chest = hang(level, builder, spot);
         builder.moveTo(spot.x + 3.0, spot.y, spot.z + 3.0);
         builder.getInventory().setItem(0, new ItemStack(Items.STONE, 16));
@@ -101,7 +101,6 @@ public class BuildingGameTests {
                 helper.assertTrue(level.getBlockState(pos).is(Blocks.STONE), "blocks must stay when the chest is gone, missing at " + pos);
             }
             built.forEach(pos -> level.removeBlock(pos, false));
-            keepTicking(level, spot, false);
         });
     }
 
@@ -110,7 +109,7 @@ public class BuildingGameTests {
         ServerLevel level = helper.getLevel();
         ServerPlayer builder = helper.makeMockServerPlayerInLevel();
         Vec3 spot = helper.absoluteVec(new Vec3(0.5, 40.0, 0.5));
-        keepTicking(level, spot, true);
+        GraveGameTests.keepTicking(level, spot);
         GraveEntity chest = hang(level, builder, spot);
         builder.moveTo(spot.x + 3.0, spot.y, spot.z + 3.0);
         builder.getInventory().setItem(0, new ItemStack(Items.STONE, 8));
@@ -132,7 +131,6 @@ public class BuildingGameTests {
         helper.runAfterDelay(RISEN + 2, () -> helper.succeedWhen(() -> {
             helper.assertTrue(chest.position().distanceTo(spot) < 0.01, "the chest should come back home, it is at " + chest.position());
             chest.discard();
-            keepTicking(level, spot, false);
         }));
     }
 
@@ -219,20 +217,6 @@ public class BuildingGameTests {
             chests.forEach(GraveEntity::discard);
         }
         helper.succeed();
-    }
-
-    /**
-     * The test server only keeps the chunk of the test itself running. A chest that is knocked over
-     * a chunk border would freeze there, so the chunks around the spot are kept running as well.
-     */
-    private static void keepTicking(ServerLevel level, Vec3 spot, boolean on) {
-        int chunkX = Mth.floor(spot.x) >> 4;
-        int chunkZ = Mth.floor(spot.z) >> 4;
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                level.setChunkForced(chunkX + dx, chunkZ + dz, on);
-            }
-        }
     }
 
     /** Puts a chest with a few items at a place, as if its owner had died below it. */

@@ -53,6 +53,7 @@ public class JournalGameTests {
         MinecraftServer server = helper.getLevel().getServer();
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        GraveGameTests.keepTicking(helper.getLevel(), ground);
         GraveGameTests.standOn(player, ground);
         player.getInventory().setItem(0, new ItemStack(Items.DIAMOND, 3));
         Vec3 death = GraveGameTests.fallIntoVoid(player, ground);
@@ -99,6 +100,7 @@ public class JournalGameTests {
         ServerLevel level = helper.getLevel();
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        GraveGameTests.keepTicking(helper.getLevel(), ground);
         GraveGameTests.standOn(player, ground);
         // Come back to life right here, where the test can see what lies on the ground.
         player.setRespawnPosition(Level.OVERWORLD, BlockPos.containing(ground), 0.0F, true, false);
@@ -174,6 +176,7 @@ public class JournalGameTests {
         MinecraftServer server = helper.getLevel().getServer();
         ServerPlayer owner = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        GraveGameTests.keepTicking(helper.getLevel(), ground);
         GraveGameTests.standOn(owner, ground);
         owner.getInventory().setItem(0, new ItemStack(Items.DIAMOND, 3));
         owner.getInventory().setItem(1, new ItemStack(Items.IRON_INGOT, 5));
@@ -263,6 +266,7 @@ public class JournalGameTests {
         MinecraftServer server = level.getServer();
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        GraveGameTests.keepTicking(helper.getLevel(), ground);
         GraveGameTests.standOn(player, ground);
         player.getInventory().setItem(0, new ItemStack(Items.DIAMOND, 1));
         GraveGameTests.fallIntoVoid(player, ground);
