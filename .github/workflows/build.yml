@@ -23,6 +23,9 @@ jobs:
       - name: Build and run unit tests
         run: ./gradlew build --stacktrace
 
+      - name: Run the in-game tests on a test server
+        run: ./gradlew runGameTestServer --stacktrace
+
       - name: Upload the mod jar
         uses: actions/upload-artifact@v4
         with:
