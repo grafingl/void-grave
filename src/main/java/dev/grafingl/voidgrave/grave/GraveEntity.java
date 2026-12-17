@@ -39,7 +39,7 @@ public class GraveEntity extends Entity {
     public static final float WIDTH = 1.0F;
     public static final float HEIGHT = 2.6F;
     /** Just above the balloon when the hover is at its highest. */
-    public static final float NAME_TAG_HEIGHT = 4.05F;
+    public static final float NAME_TAG_HEIGHT = 4.3F;
 
     private static final int DATA_VERSION = 1;
     private static final long NOT_STARTED = -1L;
@@ -280,7 +280,7 @@ public class GraveEntity extends Entity {
 
     @Override
     public AABB getBoundingBoxForCulling() {
-        AABB box = this.getBoundingBox().inflate(0.75, 0.25, 0.75).expandTowards(0.0, 1.5, 0.0);
+        AABB box = this.getBoundingBox().inflate(0.75, 0.25, 0.75).expandTowards(0.0, 3.5, 0.0);
         float sinceRise = this.ticksSinceRise(0.0F);
         if (sinceRise < GraveAnimation.RISE_TICKS) {
             return box.expandTowards(0.0, -this.riseDistance(), 0.0);

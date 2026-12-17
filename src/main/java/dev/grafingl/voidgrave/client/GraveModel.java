@@ -35,7 +35,7 @@ public final class GraveModel extends Model {
     private static final float STRING_LENGTH = 11.0F;
     /** From the middle of the balloon down to the tip of its knot, at scale 1. */
     private static final float KNOT_DROP = 9.0F;
-    public static final float BALLOON_SCALE = 1.2F;
+    private static final float BALLOON_SCALE = 1.45F;
 
     private final ModelPart root;
     private final ModelPart chest;

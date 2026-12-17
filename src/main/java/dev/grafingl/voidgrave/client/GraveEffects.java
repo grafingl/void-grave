@@ -40,8 +40,9 @@ public final class GraveEffects {
         double z = grave.getZ() + GraveAnimation.driftZ(age);
         double y = chestY(grave, age, sinceRise);
 
-        if (grave.ticksSinceDissolve(0.0F) >= 0.0F) {
-            dissolve(level, random, x, y, z, thinning);
+        float sinceDissolve = grave.ticksSinceDissolve(0.0F);
+        if (sinceDissolve >= 0.0F) {
+            dissolve(level, random, x, y + GraveAnimation.floatAway(GraveAnimation.dissolve(sinceDissolve)), z, thinning);
         } else if (!arrived) {
             rise(level, random, x, y, z, age, sinceRise, thinning);
         } else {
@@ -67,8 +68,13 @@ public final class GraveEffects {
         for (int i = 0; i < 24 / thinning; i++) {
             double angle = random.nextDouble() * Mth.TWO_PI;
             double speed = 0.05 + random.nextDouble() * 0.12;
-            level.addParticle(i % 3 == 0 ? ParticleTypes.GLOW : ParticleTypes.WAX_OFF, x, y, z,
-                    Math.cos(angle) * speed, 0.12 + random.nextDouble() * 0.18, Math.sin(angle) * speed);
+            double up = 0.12 + random.nextDouble() * 0.18;
+            if (i % 3 == 0) {
+                level.addParticle(ParticleTypes.GLOW, x, y, z, Math.cos(angle) * speed, up, Math.sin(angle) * speed);
+            } else {
+                // Wax sparkles take their speed in hundredths of a block per tick, halved sideways.
+                level.addParticle(ParticleTypes.WAX_OFF, x, y, z, Math.cos(angle) * speed * 200.0, up * 100.0, Math.sin(angle) * speed * 200.0);
+            }
         }
     }
 
@@ -110,7 +116,7 @@ public final class GraveEffects {
         }
         if (age % thinning == 0) {
             float angle = age * 0.5F;
-            level.addParticle(ParticleTypes.END_ROD, x + Mth.cos(angle) * 0.45, y - 0.45, z + Mth.sin(angle) * 0.45, 0.0, -0.06, 0.0);
+            level.addParticle(ParticleTypes.WAX_OFF, x + Mth.cos(angle) * 0.45, y - 0.45, z + Mth.sin(angle) * 0.45, 0.0, -6.0, 0.0);
         }
         if (age % (2 * thinning) == 0) {
             level.addParticle(ParticleTypes.GLOW, x + (random.nextDouble() - 0.5) * 0.8, y - 0.5, z + (random.nextDouble() - 0.5) * 0.8, 0.0, -0.08, 0.0);
@@ -120,7 +126,7 @@ public final class GraveEffects {
     private static void idle(Level level, RandomSource random, double x, double y, double z, int age, int thinning) {
         if (age % (6 * thinning) == 0) {
             float angle = age * 0.07F;
-            level.addParticle(ParticleTypes.END_ROD, x + Mth.cos(angle) * ORBIT_RADIUS, y + Mth.sin(age * 0.05F) * 0.3, z + Mth.sin(angle) * ORBIT_RADIUS, 0.0, 0.012, 0.0);
+            level.addParticle(ParticleTypes.WAX_OFF, x + Mth.cos(angle) * ORBIT_RADIUS, y + Mth.sin(age * 0.05F) * 0.3, z + Mth.sin(angle) * ORBIT_RADIUS, 0.0, 1.0, 0.0);
         }
         if (age % (9 * thinning) == 0) {
             double angle = random.nextDouble() * Mth.TWO_PI;
@@ -137,8 +143,7 @@ public final class GraveEffects {
             double dx = (random.nextDouble() - 0.5) * 0.8;
             double dz = (random.nextDouble() - 0.5) * 0.8;
             double height = random.nextBoolean() ? random.nextDouble() * 0.6 - 0.3 : GraveAnimation.BALLOON_HEIGHT - CHEST_MIDDLE + random.nextDouble() * 0.6 - 0.3;
-            level.addParticle(random.nextBoolean() ? ParticleTypes.GLOW : ParticleTypes.POOF,
-                    x + dx, y + height, z + dz, dx * 0.05, 0.05 + random.nextDouble() * 0.05, dz * 0.05);
+            level.addParticle(ParticleTypes.GLOW, x + dx, y + height, z + dz, dx * 0.05, 0.05 + random.nextDouble() * 0.05, dz * 0.05);
         }
     }
 

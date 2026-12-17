@@ -19,7 +19,7 @@ public final class GraveAnimation {
     /** The hover moves this far up and down from its middle: one block in total. */
     public static final float HOVER_AMPLITUDE = 0.5F;
     /** From the chest's underside to the middle of the balloon, in blocks. */
-    public static final float BALLOON_HEIGHT = 2.1F;
+    public static final float BALLOON_HEIGHT = 2.25F;
     /** How far the lid swings open. */
     public static final float LID_OPEN_ANGLE = 55.0F * Mth.DEG_TO_RAD;
 
@@ -44,6 +44,11 @@ public final class GraveAnimation {
     /** 0 when an emptied chest starts to fade, 1 when it is gone. */
     public static float dissolve(float ticksSinceDissolve) {
         return Mth.clamp(ticksSinceDissolve / DISSOLVE_TICKS, 0.0F, 1.0F);
+    }
+
+    /** An emptied chest drifts upward as it fades: the balloon carries it away. In blocks. */
+    public static float floatAway(float dissolve) {
+        return 2.2F * dissolve * dissolve;
     }
 
     /** The hover. It fades in with the rise so the chest settles into it without a jump. */

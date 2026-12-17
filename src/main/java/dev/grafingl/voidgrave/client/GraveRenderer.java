@@ -48,7 +48,7 @@ public final class GraveRenderer extends EntityRenderer<GraveEntity> {
             return;
         }
         float y = GraveAnimation.HOVER_BASE + GraveAnimation.hover(age, sinceRise)
-                + GraveAnimation.riseOffset(sinceRise, grave.riseDistance()) + fade * 0.8F;
+                + GraveAnimation.riseOffset(sinceRise, grave.riseDistance()) + GraveAnimation.floatAway(fade);
         float scale = 0.6F + 0.4F * appear;
 
         poseStack.pushPose();
