@@ -28,8 +28,8 @@ public final class GraveEffects {
         if (sinceRise < 0.0F) {
             return;
         }
-        boolean arrived = sinceRise >= GraveAnimation.RISE_TICKS;
-        boolean arrivedJustNow = arrived && grave.markArrivalShown() && sinceRise < GraveAnimation.RISE_TICKS + 20;
+        boolean arrived = sinceRise >= grave.riseTicks();
+        boolean arrivedJustNow = arrived && grave.markArrivalShown() && sinceRise < grave.riseTicks() + 20;
 
         int thinning = thinning(grave);
         if (thinning == 0) {

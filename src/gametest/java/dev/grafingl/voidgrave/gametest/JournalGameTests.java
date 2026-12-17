@@ -35,6 +35,7 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -101,6 +102,8 @@ public class JournalGameTests {
         GraveGameTests.standOn(player, ground);
         // Come back to life right here, where the test can see what lies on the ground.
         player.setRespawnPosition(Level.OVERWORLD, BlockPos.containing(ground), 0.0F, true, false);
+        // The test world hands out creative mode, where an item that does not fit simply vanishes.
+        player.setGameMode(GameType.SURVIVAL);
         helper.assertTrue(sheets(player) == 0, "nobody starts with a death log");
 
         player.hurt(player.damageSources().genericKill(), Float.MAX_VALUE);

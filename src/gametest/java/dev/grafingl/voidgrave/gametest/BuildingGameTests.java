@@ -2,7 +2,10 @@ package dev.grafingl.voidgrave.gametest;
 
 import dev.grafingl.voidgrave.ModContent;
 import dev.grafingl.voidgrave.VoidGrave;
+import dev.grafingl.voidgrave.grave.GraveAnimation;
 import dev.grafingl.voidgrave.grave.GraveEntity;
+import dev.grafingl.voidgrave.journal.DeathLogData;
+import dev.grafingl.voidgrave.journal.DeathRecord;
 import dev.grafingl.voidgrave.placement.GravePlacement;
 import dev.grafingl.voidgrave.restore.GraveRestorer;
 import java.util.ArrayList;
@@ -11,12 +14,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
@@ -159,11 +164,61 @@ public class BuildingGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void deathsInOneSpotLeaveChestsAtDifferentHeights(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Vec3 ground = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
+        // Land well above the place of the falls, like the underside of an island.
+        BlockPos land = BlockPos.containing(ground.x, ground.y + 60.0, ground.z);
+        level.setBlockAndUpdate(land, Blocks.STONE.defaultBlockState());
+        List<GraveEntity> chests = new ArrayList<>();
+        try {
+            double lowest = Double.NaN;
+            double lowestSeen = Double.MAX_VALUE;
+            double highestSeen = -Double.MAX_VALUE;
+            for (int i = 0; i < 10; i++) {
+                ServerPlayer player = helper.makeMockServerPlayerInLevel();
+                GraveGameTests.standOn(player, ground);
+                player.getInventory().setItem(0, new ItemStack(Items.DIAMOND, i + 1));
+                Vec3 death = GraveGameTests.fallIntoVoid(player, ground);
+                GraveEntity chest = GraveGameTests.onlyGraveOf(helper, player);
+                chests.add(chest);
+                if (Double.isNaN(lowest)) {
+                    lowest = GravePlacement.lowestPlace(level, death).y;
+                }
+                Vec3 home = chest.home();
+                helper.assertTrue(home.x == death.x && home.z == death.z, "every chest stays in the column of the death");
+                helper.assertTrue(home.y >= lowest && home.y <= land.getY() - GraveEntity.CLEARANCE - 1.0 + 1.0E-9,
+                        "chest " + i + " hangs at " + home.y + ", outside " + lowest + ".." + (land.getY() - GraveEntity.CLEARANCE - 1.0));
+                helper.assertTrue(level.noCollision(GraveEntity.boundsAt(home)), "chest " + i + " hangs inside blocks");
+                helper.assertTrue(Math.abs(chest.riseDistance() - (home.y - lowest + 20.0)) < 1.0E-3, "the balloon should bring chest " + i + " up from the void to its own height, rise is " + chest.riseDistance());
+                helper.assertTrue(chest.riseTicks() >= 90 && chest.riseTicks() <= 240, "the rise of chest " + i + " takes " + chest.riseTicks() + " ticks");
+                DeathRecord death2 = DeathLogData.of(level.getServer()).latestOf(player.getUUID());
+                helper.assertTrue(death2 != null && death2.chest() != null && death2.chest().restingPlace().equals(BlockPos.containing(home)), "the death log should name the height that was chosen for chest " + i);
+
+                CompoundTag saved = new CompoundTag();
+                chest.save(saved);
+                GraveEntity loaded = (GraveEntity) EntityType.create(saved, level).orElseThrow();
+                helper.assertTrue(loaded.home().equals(home) && loaded.riseDistance() == chest.riseDistance(), "the chosen height must survive saving, chest " + i);
+                lowestSeen = Math.min(lowestSeen, home.y);
+                highestSeen = Math.max(highestSeen, home.y);
+            }
+            helper.assertTrue(highestSeen - lowestSeen > 8.0, "ten deaths in one spot should leave chests at clearly different heights, they span " + (highestSeen - lowestSeen));
+            helper.assertTrue(GraveAnimation.riseTicks(20.0F) == 90 && GraveAnimation.riseTicks(5.0F) == 90, "the shortest rise takes 90 ticks");
+            helper.assertTrue(GraveAnimation.riseTicks(80.0F) == 180, "a rise four times as long takes twice the time");
+            helper.assertTrue(GraveAnimation.riseTicks(400.0F) == 240, "no rise takes longer than 240 ticks");
+        } finally {
+            level.removeBlock(land, false);
+            chests.forEach(GraveEntity::discard);
+        }
+        helper.succeed();
+    }
+
     /** Puts a chest with a few items at a place, as if its owner had died below it. */
     static GraveEntity hang(ServerLevel level, ServerPlayer owner, Vec3 where) {
         GraveEntity chest = new GraveEntity(ModContent.GRAVE.get(), level);
         chest.setPos(where);
-        chest.setUp(owner, where.subtract(0.0, 30.0, 0.0), 0);
+        chest.setUp(owner, where.subtract(0.0, 30.0, 0.0), 0, 20.0F);
         chest.contents().setOriginal(0, new ItemStack(Items.DIAMOND, 5));
         level.addFreshEntity(chest);
         return chest;

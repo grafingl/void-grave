@@ -9,8 +9,12 @@ import net.minecraft.util.Mth;
  * sending anything. Knocks and swings are not here; those are physics.
  */
 public final class GraveAnimation {
-    /** How long the balloon takes to pull the chest up out of the void. */
-    public static final int RISE_TICKS = 90;
+    /** How long the balloon takes to pull the chest up the shortest way out of the void. */
+    public static final int SHORTEST_RISE_TICKS = 90;
+    /** However far the chest has to come, the rise never takes longer than this. */
+    public static final int LONGEST_RISE_TICKS = 240;
+    /** The length of the shortest rise, in blocks. */
+    private static final float SHORTEST_RISE = 20.0F;
     /** How long the chest takes to fade in while the balloon inflates. */
     public static final int MATERIALIZE_TICKS = 24;
     /** How long an emptied chest takes to fade away. */
@@ -24,9 +28,18 @@ public final class GraveAnimation {
 
     private GraveAnimation() {}
 
+    /**
+     * How long the rise takes for a chest that comes up this many blocks. A longer way takes
+     * longer, but less than in proportion, and never more than twelve seconds.
+     */
+    public static int riseTicks(float riseDistance) {
+        float ticks = SHORTEST_RISE_TICKS * Mth.sqrt(Math.max(riseDistance, SHORTEST_RISE) / SHORTEST_RISE);
+        return Mth.clamp(Math.round(ticks), SHORTEST_RISE_TICKS, LONGEST_RISE_TICKS);
+    }
+
     /** 0 at the start of the rise, 1 once the chest has arrived. */
-    public static float riseProgress(float ticksSinceRise) {
-        return Mth.clamp(ticksSinceRise / RISE_TICKS, 0.0F, 1.0F);
+    public static float riseProgress(float ticksSinceRise, float riseDistance) {
+        return Mth.clamp(ticksSinceRise / riseTicks(riseDistance), 0.0F, 1.0F);
     }
 
     /**
@@ -40,7 +53,7 @@ public final class GraveAnimation {
         if (ticksSinceRise < 0.0F) {
             return -riseDistance;
         }
-        float progress = riseProgress(ticksSinceRise);
+        float progress = riseProgress(ticksSinceRise, riseDistance);
         float left = 1.0F - progress;
         return (float) Math.sin(gameTime * HOVER_SPEED) * HOVER_AMPLITUDE * progress - riseDistance * left * left * left;
     }

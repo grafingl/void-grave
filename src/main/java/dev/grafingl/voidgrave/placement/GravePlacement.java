@@ -22,15 +22,18 @@ public final class GravePlacement {
     private GravePlacement() {}
 
     /**
-     * Resting place for a chest after a death in the void: in the column of the death, below the
-     * land, never moved up to it. X and Z of the death are kept.
+     * Resting place for a chest after a death in the void: straight above the lowest spot, below
+     * the land, never moved up to it. It is chosen once; the chest keeps it as its home for good.
      */
-    public static Vec3 forVoidDeath(ServerLevel level, Vec3 death) {
-        Vec3 lowest = lowestPlace(level, death);
+    public static Vec3 restingPlace(ServerLevel level, Vec3 lowest) {
         return GraveConfig.randomHeight() ? randomAbove(level, lowest, GraveConfig.openSkyRange(), level.getRandom()) : lowest;
     }
 
-    /** The lowest spot: on the bottom layer of the world, or just above a floor if the world has one. */
+    /**
+     * The lowest spot a chest can hang at after a death in the void: in the column of the death,
+     * on the bottom layer of the world, or just above a floor if the world has one. Down here
+     * the void does no harm yet.
+     */
     public static Vec3 lowestPlace(ServerLevel level, Vec3 death) {
         WorldBorder border = level.getWorldBorder();
         double x = Mth.clamp(death.x, border.getMinX() + 1.0, border.getMaxX() - 1.0);

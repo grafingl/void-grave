@@ -138,12 +138,16 @@ public class GraveEntity extends Entity {
         return new AABB(position.x - half, position.y - 0.5, position.z - half, position.x + half, position.y + CLEARANCE, position.z + half);
     }
 
-    /** Fills in who died and where. Called once, before the chest is added to the world. */
-    public void setUp(ServerPlayer owner, Vec3 deathPosition, int selectedSlot) {
+    /**
+     * Fills in who died and where. Called once, before the chest is added to the world.
+     *
+     * @param riseBlocks how far below its resting place the balloon starts to pull the chest up
+     */
+    public void setUp(ServerPlayer owner, Vec3 deathPosition, int selectedSlot, float riseBlocks) {
         this.ownerId = owner.getUUID();
         this.home = this.position();
         this.entityData.set(OWNER_NAME, owner.getScoreboardName());
-        this.entityData.set(RISE_DISTANCE, (float) GraveConfig.voidRiseBlocks());
+        this.entityData.set(RISE_DISTANCE, riseBlocks);
         this.entityData.set(CREATED_TIME, this.level().getGameTime());
         this.entityData.set(AGEING_TICKS, GraveConfig.ageingTicks());
         this.deathPosition = deathPosition;
@@ -186,6 +190,11 @@ public class GraveEntity extends Entity {
         return this.entityData.get(RISE_DISTANCE);
     }
 
+    /** How many ticks this chest's rise takes; it depends on how far the chest has to come. */
+    public int riseTicks() {
+        return GraveAnimation.riseTicks(this.riseDistance());
+    }
+
     /** Ticks since the chest started to rise, or a negative number while it still waits below. */
     public float ticksSinceRise(float partialTick) {
         long start = this.entityData.get(RISE_START);
@@ -219,7 +228,7 @@ public class GraveEntity extends Entity {
     private void updateLift() {
         float wanted = this.wantedLift();
         this.liftBefore = this.liftKnown ? this.liftNow : wanted;
-        if (!this.liftKnown || this.noPhysics || this.ticksSinceRise(0.0F) < GraveAnimation.RISE_TICKS) {
+        if (!this.liftKnown || this.noPhysics || this.ticksSinceRise(0.0F) < this.riseTicks()) {
             this.liftNow = wanted;
         } else {
             double step = wanted - this.liftNow;
@@ -346,7 +355,7 @@ public class GraveEntity extends Entity {
                 this.startRise();
             }
         } else {
-            if (!this.settled && now - riseStart >= GraveAnimation.RISE_TICKS) {
+            if (!this.settled && now - riseStart >= this.riseTicks()) {
                 this.settled = true;
                 this.playSound(ModContent.SOUND_SETTLE.get(), 0.7F, 1.0F);
             }
@@ -646,7 +655,7 @@ public class GraveEntity extends Entity {
         float age = this.tickCount + partialTick - 1.0F;
         float sinceRise = this.ticksSinceRise(partialTick);
         float fade = GraveAnimation.dissolve(Math.max(0.0F, this.ticksSinceDissolve(partialTick)));
-        float calm = GraveAnimation.riseProgress(sinceRise);
+        float calm = GraveAnimation.riseProgress(sinceRise, this.riseDistance());
         pose.set(this.lift(partialTick) + GraveAnimation.floatAway(fade),
                 GraveAnimation.yawDegrees(age),
                 GraveAnimation.lidAngle(this.lidOpen(partialTick)),

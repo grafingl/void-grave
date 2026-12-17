@@ -1,6 +1,7 @@
 package dev.grafingl.voidgrave.death;
 
 import com.mojang.logging.LogUtils;
+import dev.grafingl.voidgrave.GraveConfig;
 import dev.grafingl.voidgrave.ModContent;
 import dev.grafingl.voidgrave.grave.GraveEntity;
 import dev.grafingl.voidgrave.grave.GraveInventory;
@@ -92,10 +93,12 @@ public final class DeathHandler {
         }
 
         ServerLevel level = player.serverLevel();
-        Vec3 where = GravePlacement.forVoidDeath(level, snapshot.position());
+        Vec3 lowest = GravePlacement.lowestPlace(level, snapshot.position());
+        Vec3 where = GravePlacement.restingPlace(level, lowest);
         GraveEntity grave = new GraveEntity(ModContent.GRAVE.get(), level);
         grave.setPos(where);
-        grave.setUp(player, snapshot.position(), snapshot.selectedSlot());
+        // The balloon brings the chest up out of the void, all the way to the height that was chosen.
+        grave.setUp(player, snapshot.position(), snapshot.selectedSlot(), (float) (where.y - lowest.y) + GraveConfig.voidRiseBlocks());
 
         GraveInventory contents = grave.contents();
         int[] slots = DropMatcher.match(snapshot.liveStacks(), snapshot.copies(), stacks, ItemStack::matches);
