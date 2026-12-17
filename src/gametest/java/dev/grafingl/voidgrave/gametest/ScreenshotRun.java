@@ -19,6 +19,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,11 +53,16 @@ public final class ScreenshotRun {
     private static final boolean ENABLED = Boolean.getBoolean("voidgrave.screenshotRun");
     private static final int PLATFORM_Y = 120;
     private static final int FAR_AWAY = 300;
+    private static final double CHEST_X = 11.5;
+    private static final float SLOW_TICK_RATE = 4.0F;
 
     private static int step;
     private static int wait;
     private static int totalTicks;
     private static boolean worldRequested;
+    private static String framesName = "";
+    private static int framesTotal;
+    private static int framesLeft;
     private static BlockPos platform = BlockPos.ZERO;
     private static final List<ItemStack> expected = new ArrayList<>();
 
@@ -107,19 +113,19 @@ public final class ScreenshotRun {
         if (server == null) {
             return;
         }
+        if (framesLeft > 0) {
+            shot(minecraft, String.format("%s_%03d", framesName, framesTotal - framesLeft));
+            framesLeft--;
+            return;
+        }
         switch (step) {
             case 0 -> {
-                minecraft.options.hideGui = false;
                 onServer(server, player -> {
                     ServerLevel level = player.serverLevel();
                     level.setDayTime(6000L);
                     platform = new BlockPos(player.blockPosition().getX() + FAR_AWAY, PLATFORM_Y, player.blockPosition().getZ());
-                    for (int x = 0; x < 7; x++) {
-                        for (int z = 0; z < 5; z++) {
-                            level.setBlockAndUpdate(platform.offset(x, 0, z), (x + z) % 2 == 0 ? Blocks.STONE_BRICKS.defaultBlockState() : Blocks.MOSSY_STONE_BRICKS.defaultBlockState());
-                        }
-                    }
-                    toPlatform(player, 2.5, 0.0F);
+                    buildIsland(level);
+                    toIsland(player, 2.5, 2.5, -90.0F, 0.0F);
                     giveKit(player);
                 });
                 next(60);
@@ -140,7 +146,7 @@ public final class ScreenshotRun {
             }
             case 3 -> {
                 minecraft.setScreen(null);
-                onServer(server, player -> player.teleportTo(player.serverLevel(), platform.getX() + 11.5,
+                onServer(server, player -> player.teleportTo(player.serverLevel(), platform.getX() + CHEST_X,
                         player.level().getMinBuildHeight() - 66.0, platform.getZ() + 2.5, -90.0F, 0.0F));
                 next(20);
             }
@@ -159,37 +165,46 @@ public final class ScreenshotRun {
             }
             case 7 -> {
                 if (minecraft.player.isAlive() && minecraft.screen == null) {
-                    onServer(server, player -> toPlatform(player, 6.7, 55.0F));
-                    next(22);
+                    // Watch the balloon pull the chest up, from a spot off to the side, in slow motion
+                    // so that every game tick gets its own frame.
+                    minecraft.options.hideGui = true;
+                    onServer(server, player -> {
+                        server.tickRateManager().setTickRate(SLOW_TICK_RATE);
+                        toIsland(player, CHEST_X, -9.05, 0.0F, 28.0F);
+                    });
+                    next(3);
                 }
             }
             case 8 -> {
-                shot(minecraft, "03_rising_from_below");
-                onServer(server, player -> toPlatform(player, 6.7, 35.0F));
-                next(18);
+                frames("rise", 125);
+                next(0);
             }
             case 9 -> {
-                shot(minecraft, "04_rising_higher");
-                onServer(server, player -> toPlatform(player, 6.7, 5.0F));
+                onServer(server, player -> server.tickRateManager().setTickRate(20.0F));
                 next(40);
             }
             case 10 -> {
-                shot(minecraft, "05_arriving");
-                next(50);
+                shot(minecraft, "readme_island");
+                onServer(server, player -> toIsland(player, 6.7, 2.5, -90.0F, -9.0F));
+                next(40);
             }
             case 11 -> {
-                shot(minecraft, "06_hovering");
-                onServer(server, player -> toPlatform(player, 6.7, -12.0F));
-                next(30);
+                onServer(server, player -> server.tickRateManager().setTickRate(SLOW_TICK_RATE));
+                next(3);
             }
             case 12 -> {
-                shot(minecraft, "07_looking_up_at_the_balloon");
-                next(45);
+                frames("hover", 90);
+                next(0);
             }
             case 13 -> {
-                shot(minecraft, "08_other_hover_phase");
+                onServer(server, player -> server.tickRateManager().setTickRate(20.0F));
+                shot(minecraft, "readme_closeup");
+                minecraft.options.hideGui = false;
+                next(10);
+            }
+            case 14 -> {
+                shot(minecraft, "06_hovering_with_hud");
                 onServer(server, player -> {
-                    toPlatform(player, 6.7, 0.0F);
                     Inventory inventory = player.getInventory();
                     inventory.setItem(0, new ItemStack(Items.WOODEN_PICKAXE));
                     inventory.setItem(GraveSlots.ARMOR_START + 3, new ItemStack(Items.LEATHER_HELMET));
@@ -200,55 +215,99 @@ public final class ScreenshotRun {
                 });
                 next(15);
             }
-            case 14 -> {
+            case 15 -> {
                 shot(minecraft, "09_window_with_full_inventory");
                 pressTakeAll(minecraft);
                 next(10);
             }
-            case 15 -> {
+            case 16 -> {
                 shot(minecraft, "10_window_not_enough_room");
                 onServer(server, player -> {
-                    for (int slot = 1; slot < GraveSlots.STORAGE_SLOTS; slot++) {
-                        player.getInventory().setItem(slot, ItemStack.EMPTY);
+                    player.closeContainer();
+                    Inventory inventory = player.getInventory();
+                    for (int slot = 0; slot < GraveSlots.PLAYER_SLOTS; slot++) {
+                        inventory.setItem(slot, ItemStack.EMPTY);
                     }
-                    player.containerMenu.broadcastChanges();
+                    inventory.setItem(0, new ItemStack(Items.WOODEN_PICKAXE));
+                    inventory.setItem(GraveSlots.ARMOR_START + 3, new ItemStack(Items.LEATHER_HELMET));
+                    player.inventoryMenu.broadcastChanges();
+                    // What the first try already handed over goes back, so the window shows the full set.
+                    GraveEntity grave = grave(player);
+                    for (int slot = GraveSlots.ARMOR_START; slot <= GraveSlots.OFFHAND; slot++) {
+                        if (grave.contents().getItem(slot).isEmpty()) {
+                            grave.contents().setOriginal(slot, expected.get(slot).copy());
+                        }
+                    }
+                    grave.interact(player, InteractionHand.MAIN_HAND);
                 });
-                next(10);
-            }
-            case 16 -> {
-                shot(minecraft, "11_window_room_again");
-                minecraft.player.closeContainer();
-                next(2);
+                minecraft.options.hideGui = true;
+                next(15);
             }
             case 17 -> {
+                shot(minecraft, "readme_window");
+                // Hide the window on this side only: the server still has it open, so the lid stays up.
+                minecraft.setScreen(null);
+                next(8);
+            }
+            case 18 -> {
+                shot(minecraft, "readme_lid_open");
+                minecraft.options.hideGui = false;
+                minecraft.player.closeContainer();
+                next(3);
+            }
+            case 19 -> {
                 shot(minecraft, "12_lid_closing");
                 onServer(server, player -> grave(player).interact(player, InteractionHand.MAIN_HAND));
                 next(12);
             }
-            case 18 -> {
+            case 20 -> {
                 pressTakeAll(minecraft);
                 next(3);
             }
-            case 19 -> {
+            case 21 -> {
                 shot(minecraft, "13_right_after_take_all");
                 next(12);
             }
-            case 20 -> {
+            case 22 -> {
                 shot(minecraft, "14_chest_fading");
                 next(40);
             }
-            case 21 -> {
+            case 23 -> {
                 shot(minecraft, "15_chest_gone");
                 minecraft.setScreen(new InventoryScreen(minecraft.player));
                 next(10);
             }
-            case 22 -> {
+            case 24 -> {
                 shot(minecraft, "16_inventory_restored");
                 onServer(server, ScreenshotRun::verify);
                 next(20);
             }
             default -> finish(minecraft, "DONE");
         }
+    }
+
+    /** A little floating island with a tree, so the pictures look like the worlds this mod is for. */
+    private static void buildIsland(ServerLevel level) {
+        for (int x = 0; x < 7; x++) {
+            for (int z = 0; z < 5; z++) {
+                level.setBlockAndUpdate(platform.offset(x, 0, z), Blocks.GRASS_BLOCK.defaultBlockState());
+                if (x >= 1 && x <= 5 && z >= 1 && z <= 3) {
+                    level.setBlockAndUpdate(platform.offset(x, -1, z), Blocks.DIRT.defaultBlockState());
+                }
+                if (x >= 2 && x <= 4 && z == 2) {
+                    level.setBlockAndUpdate(platform.offset(x, -2, z), Blocks.STONE.defaultBlockState());
+                }
+            }
+        }
+        level.setBlockAndUpdate(platform.offset(3, -3, 2), Blocks.COBBLESTONE.defaultBlockState());
+        level.setBlockAndUpdate(platform.offset(5, 1, 0), Blocks.POPPY.defaultBlockState());
+        level.setBlockAndUpdate(platform.offset(4, 1, 4), Blocks.DANDELION.defaultBlockState());
+        level.setBlockAndUpdate(platform.offset(6, 1, 4), Blocks.SHORT_GRASS.defaultBlockState());
+        level.setBlockAndUpdate(platform.offset(3, 1, 0), Blocks.SHORT_GRASS.defaultBlockState());
+        level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getHolder(TreeFeatures.OAK).ifPresent(tree ->
+                tree.value().place(level, level.getChunkSource().getGenerator(), level.getRandom(), platform.offset(1, 1, 1)));
+        // A single block to stand on while watching the chest from the side.
+        level.setBlockAndUpdate(platform.offset(11, 0, -10), Blocks.GLASS.defaultBlockState());
     }
 
     private static void verify(ServerPlayer player) {
@@ -301,8 +360,15 @@ public final class ScreenshotRun {
         player.inventoryMenu.broadcastChanges();
     }
 
-    private static void toPlatform(ServerPlayer player, double xOffset, float pitch) {
-        player.teleportTo(player.serverLevel(), platform.getX() + xOffset, platform.getY() + 1.0, platform.getZ() + 2.5, -90.0F, pitch);
+    private static void toIsland(ServerPlayer player, double x, double z, float yaw, float pitch) {
+        player.teleportTo(player.serverLevel(), platform.getX() + x, platform.getY() + 1.0, platform.getZ() + z, yaw, pitch);
+    }
+
+    /** Takes one screenshot per tick for the next {@code count} ticks. */
+    private static void frames(String name, int count) {
+        framesName = name;
+        framesTotal = count;
+        framesLeft = count;
     }
 
     private static GraveEntity grave(ServerPlayer player) {

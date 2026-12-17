@@ -41,7 +41,7 @@ neoForge {
             sourceSet = sourceSets.gametest
             gameDirectory = project.file('run-screenshots')
             systemProperty 'voidgrave.screenshotRun', 'true'
-            programArguments.addAll '--width', '1280', '--height', '720'
+            programArguments.addAll '--width', '1280', '--height', '720', '--username', 'grafingl'
         }
         gameTestServer {
             type = "gameTestServer"
