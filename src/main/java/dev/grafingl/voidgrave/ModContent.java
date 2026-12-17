@@ -21,7 +21,7 @@ public final class ModContent {
     public static final DeferredHolder<EntityType<?>, EntityType<GraveEntity>> GRAVE = ENTITIES.register("grave",
             () -> EntityType.Builder.<GraveEntity>of(GraveEntity::new, MobCategory.MISC)
                     .sized(GraveEntity.WIDTH, GraveEntity.HEIGHT)
-                    .nameTagOffset(GraveEntity.HEIGHT + 0.75F)
+                    .nameTagOffset(GraveEntity.NAME_TAG_HEIGHT)
                     .fireImmune()
                     .clientTrackingRange(10)
                     .updateInterval(20)
@@ -30,9 +30,11 @@ public final class ModContent {
     public static final DeferredHolder<MenuType<?>, MenuType<GraveMenu>> GRAVE_MENU = MENUS.register("grave",
             () -> IMenuTypeExtension.create(GraveMenu::fromNetwork));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_INFLATE = sound("grave.inflate");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_RISE = sound("grave.rise");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_SETTLE = sound("grave.settle");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_OPEN = sound("grave.open");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_CLOSE = sound("grave.close");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_RESTORE = sound("grave.restore");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_PARTIAL = sound("grave.partial");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_DISSOLVE = sound("grave.dissolve");

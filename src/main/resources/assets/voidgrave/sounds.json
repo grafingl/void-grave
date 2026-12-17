@@ -1,15 +1,23 @@
 {
+  "grave.inflate": {
+    "subtitle": "subtitles.voidgrave.grave.inflate",
+    "sounds": [{"name": "minecraft:entity.puffer_fish.blow_up", "type": "event", "volume": 0.8, "pitch": 0.9}]
+  },
   "grave.rise": {
     "subtitle": "subtitles.voidgrave.grave.rise",
-    "sounds": [{"name": "minecraft:block.conduit.activate", "type": "event", "volume": 0.8}]
+    "sounds": [{"name": "minecraft:block.conduit.activate", "type": "event", "volume": 0.6}]
   },
   "grave.settle": {
     "subtitle": "subtitles.voidgrave.grave.settle",
-    "sounds": [{"name": "minecraft:block.respawn_anchor.set_spawn", "type": "event", "volume": 0.6, "pitch": 0.8}]
+    "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "volume": 1.0, "pitch": 0.9}]
   },
   "grave.open": {
     "subtitle": "subtitles.voidgrave.grave.open",
-    "sounds": [{"name": "minecraft:block.ender_chest.open", "type": "event", "volume": 0.6, "pitch": 0.8}]
+    "sounds": [{"name": "minecraft:block.chest.open", "type": "event", "volume": 0.7, "pitch": 1.25}]
+  },
+  "grave.close": {
+    "subtitle": "subtitles.voidgrave.grave.close",
+    "sounds": [{"name": "minecraft:block.chest.close", "type": "event", "volume": 0.7, "pitch": 1.25}]
   },
   "grave.restore": {
     "subtitle": "subtitles.voidgrave.grave.restore",
@@ -21,6 +29,6 @@
   },
   "grave.dissolve": {
     "subtitle": "subtitles.voidgrave.grave.dissolve",
-    "sounds": [{"name": "minecraft:block.conduit.deactivate", "type": "event", "volume": 0.7, "pitch": 1.2}]
+    "sounds": [{"name": "minecraft:entity.puffer_fish.blow_out", "type": "event", "volume": 0.8, "pitch": 1.1}]
   }
 }

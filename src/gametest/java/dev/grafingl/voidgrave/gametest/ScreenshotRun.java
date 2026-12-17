@@ -179,16 +179,17 @@ public final class ScreenshotRun {
             }
             case 11 -> {
                 shot(minecraft, "06_hovering");
-                onServer(server, player -> toPlatform(player, 3.0, 0.0F));
+                onServer(server, player -> toPlatform(player, 6.7, -12.0F));
                 next(30);
             }
             case 12 -> {
-                shot(minecraft, "07_from_the_platform");
+                shot(minecraft, "07_looking_up_at_the_balloon");
                 next(45);
             }
             case 13 -> {
                 shot(minecraft, "08_other_hover_phase");
                 onServer(server, player -> {
+                    toPlatform(player, 6.7, 0.0F);
                     Inventory inventory = player.getInventory();
                     inventory.setItem(0, new ItemStack(Items.WOODEN_PICKAXE));
                     inventory.setItem(GraveSlots.ARMOR_START + 3, new ItemStack(Items.LEATHER_HELMET));
@@ -216,24 +217,33 @@ public final class ScreenshotRun {
             }
             case 16 -> {
                 shot(minecraft, "11_window_room_again");
-                pressTakeAll(minecraft);
-                next(3);
+                minecraft.player.closeContainer();
+                next(2);
             }
             case 17 -> {
-                shot(minecraft, "12_right_after_take_all");
+                shot(minecraft, "12_lid_closing");
+                onServer(server, player -> grave(player).interact(player, InteractionHand.MAIN_HAND));
                 next(12);
             }
             case 18 -> {
-                shot(minecraft, "13_grave_fading");
-                next(40);
+                pressTakeAll(minecraft);
+                next(3);
             }
             case 19 -> {
-                shot(minecraft, "14_grave_gone");
+                shot(minecraft, "13_right_after_take_all");
+                next(12);
+            }
+            case 20 -> {
+                shot(minecraft, "14_chest_fading");
+                next(40);
+            }
+            case 21 -> {
+                shot(minecraft, "15_chest_gone");
                 minecraft.setScreen(new InventoryScreen(minecraft.player));
                 next(10);
             }
-            case 20 -> {
-                shot(minecraft, "15_inventory_restored");
+            case 22 -> {
+                shot(minecraft, "16_inventory_restored");
                 onServer(server, ScreenshotRun::verify);
                 next(20);
             }

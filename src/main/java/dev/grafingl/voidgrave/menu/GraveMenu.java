@@ -101,10 +101,6 @@ public final class GraveMenu extends AbstractContainerMenu {
         return index >= 0 && index < outcomes.length ? outcomes[index] : GraveRestorer.Outcome.NOTHING_TO_TAKE;
     }
 
-    public boolean isFor(GraveEntity other) {
-        return this.grave == other;
-    }
-
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (id != BUTTON_TAKE_ALL || this.grave == null || !(player instanceof ServerPlayer serverPlayer)) {

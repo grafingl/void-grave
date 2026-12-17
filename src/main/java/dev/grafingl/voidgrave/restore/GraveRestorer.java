@@ -60,6 +60,7 @@ public final class GraveRestorer {
                 }
             }
             contents.replaceAll(plan.grave(), plan.extras());
+            grave.showItemsTaken();
             if (plan.complete() && grave.isOwner(player)) {
                 restoreSelectedSlot(player, grave.selectedSlot());
             }

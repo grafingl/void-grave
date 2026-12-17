@@ -31,21 +31,27 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The grave in the world. It holds the items, stays where it was placed and cannot be damaged or moved.
- * All motion the player sees (rise, hover, fading) is drawn on the client from a few synced numbers.
+ * The grave in the world, shown as a small chest hanging from a balloon. It holds the items, stays
+ * where it was placed and cannot be damaged or moved. All motion the player sees (rise, hover,
+ * swing, lid, fading) is drawn on the client from a few synced values.
  */
 public class GraveEntity extends Entity {
     public static final float WIDTH = 1.0F;
     public static final float HEIGHT = 2.6F;
+    /** Just above the balloon when the hover is at its highest. */
+    public static final float NAME_TAG_HEIGHT = 4.05F;
 
     private static final int DATA_VERSION = 1;
     private static final long NOT_STARTED = -1L;
     private static final double WAKE_DISTANCE = 48.0;
+    /** Entity event: items were just taken out, show the burst. */
+    public static final byte EVENT_ITEMS_TAKEN = 70;
 
     private static final EntityDataAccessor<String> OWNER_NAME = SynchedEntityData.defineId(GraveEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Float> RISE_DISTANCE = SynchedEntityData.defineId(GraveEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Long> RISE_START = SynchedEntityData.defineId(GraveEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Long> DISSOLVE_START = SynchedEntityData.defineId(GraveEntity.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Boolean> LID_OPEN = SynchedEntityData.defineId(GraveEntity.class, EntityDataSerializers.BOOLEAN);
 
     private final GraveInventory contents = new GraveInventory();
     private final Set<ServerPlayer> viewers = new HashSet<>();
@@ -58,6 +64,8 @@ public class GraveEntity extends Entity {
     private boolean settled;
     private boolean contentsChanged = true;
     private boolean arrivalShown;
+    private float lidOpen;
+    private float lidOpenBefore;
 
     public GraveEntity(EntityType<? extends GraveEntity> type, Level level) {
         super(type, level);
@@ -126,13 +134,25 @@ public class GraveEntity extends Entity {
         return first;
     }
 
+    /** Client only: how far the lid is open, 0..1, smoothed between ticks. */
+    public float lidOpen(float partialTick) {
+        return this.lidOpenBefore + (this.lidOpen - this.lidOpenBefore) * partialTick;
+    }
+
     public void addViewer(ServerPlayer player) {
         this.viewers.add(player);
+        this.entityData.set(LID_OPEN, true);
     }
 
     public void removeViewer(ServerPlayer player) {
         this.viewers.remove(player);
         this.contentsChanged = true;
+        this.closeLidIfUnwatched();
+    }
+
+    /** Tells nearby clients that items were just taken out. */
+    public void showItemsTaken() {
+        this.level().broadcastEntityEvent(this, EVENT_ITEMS_TAKEN);
     }
 
     @Override
@@ -141,11 +161,18 @@ public class GraveEntity extends Entity {
         builder.define(RISE_DISTANCE, 0.0F);
         builder.define(RISE_START, NOT_STARTED);
         builder.define(DISSOLVE_START, NOT_STARTED);
+        builder.define(LID_OPEN, false);
     }
 
     @Override
     public void tick() {
         if (this.level().isClientSide) {
+            this.lidOpenBefore = this.lidOpen;
+            float target = this.entityData.get(LID_OPEN) ? 1.0F : 0.0F;
+            this.lidOpen += (target - this.lidOpen) * 0.25F;
+            if (Math.abs(target - this.lidOpen) < 0.005F) {
+                this.lidOpen = target;
+            }
             GraveEffects.tick(this);
             return;
         }
@@ -165,6 +192,9 @@ public class GraveEntity extends Entity {
         } else if (!this.settled && now - riseStart >= GraveAnimation.RISE_TICKS) {
             this.settled = true;
             this.playSound(ModContent.SOUND_SETTLE.get(), 0.7F, 1.0F);
+        }
+        if (this.entityData.get(LID_OPEN)) {
+            this.closeLidIfUnwatched();
         }
         if (this.contentsChanged) {
             this.contentsChanged = false;
@@ -187,8 +217,15 @@ public class GraveEntity extends Entity {
         return false;
     }
 
+    private void closeLidIfUnwatched() {
+        this.viewers.removeIf(viewer -> viewer.isRemoved() || viewer.hasDisconnected());
+        if (this.viewers.isEmpty() && this.entityData.get(LID_OPEN) && !this.isDissolving()) {
+            this.entityData.set(LID_OPEN, false);
+            this.playSound(ModContent.SOUND_CLOSE.get(), 0.5F, 1.0F);
+        }
+    }
+
     private boolean isAnyViewerHoldingItems() {
-        this.viewers.removeIf(viewer -> !(viewer.containerMenu instanceof GraveMenu menu) || !menu.isFor(this));
         for (ServerPlayer viewer : this.viewers) {
             if (!viewer.containerMenu.getCarried().isEmpty()) {
                 return true;
@@ -199,7 +236,8 @@ public class GraveEntity extends Entity {
 
     private void startRise() {
         this.entityData.set(RISE_START, this.level().getGameTime());
-        this.playSound(ModContent.SOUND_RISE.get(), 0.9F, 1.0F);
+        this.playSound(ModContent.SOUND_INFLATE.get(), 0.8F, 1.0F);
+        this.playSound(ModContent.SOUND_RISE.get(), 0.6F, 1.0F);
     }
 
     private void startDissolve() {
@@ -226,6 +264,15 @@ public class GraveEntity extends Entity {
     }
 
     @Override
+    public void handleEntityEvent(byte id) {
+        if (id == EVENT_ITEMS_TAKEN) {
+            GraveEffects.itemsTaken(this);
+        } else {
+            super.handleEntityEvent(id);
+        }
+    }
+
+    @Override
     protected Component getTypeName() {
         String owner = this.getOwnerName();
         return owner.isEmpty() ? super.getTypeName() : Component.translatable("entity.voidgrave.grave.named", owner);
@@ -233,7 +280,7 @@ public class GraveEntity extends Entity {
 
     @Override
     public AABB getBoundingBoxForCulling() {
-        AABB box = this.getBoundingBox().inflate(0.5, 1.0, 0.5);
+        AABB box = this.getBoundingBox().inflate(0.75, 0.25, 0.75).expandTowards(0.0, 1.5, 0.0);
         float sinceRise = this.ticksSinceRise(0.0F);
         if (sinceRise < GraveAnimation.RISE_TICKS) {
             return box.expandTowards(0.0, -this.riseDistance(), 0.0);

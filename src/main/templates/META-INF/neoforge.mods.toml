@@ -10,8 +10,8 @@ displayName="${mod_name}"
 authors="grafingl"
 displayURL="https://github.com/grafingl/void-grave"
 description='''
-Fell into the void? Your items wait in a floating grave instead of being lost.
-Open it and press "Take All" to get everything back into the slots it was in.
+Fell into the void? A balloon carries your items back up in a small chest instead of letting them be lost.
+Open the chest and press "Take All" to get everything back into the slots it was in.
 '''
 
 [[dependencies.${mod_id}]]

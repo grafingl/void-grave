@@ -9,7 +9,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** A grave that saves the items of a player who died in the void. */
+/** Saves the items of a player who died in the void in a small chest that a balloon carries back up. */
 @Mod(VoidGrave.MOD_ID)
 public final class VoidGrave {
     public static final String MOD_ID = "voidgrave";
