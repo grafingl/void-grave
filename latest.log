@@ -1,0 +1,654 @@
+[18Dec2026 09:02:06.481] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.268, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --width, 1280, --height, 720, --username, grafingl]
+[18Dec2026 09:02:06.484] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[18Dec2026 09:02:06.485] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[18Dec2026 09:02:06.601] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[18Dec2026 09:02:07.225] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[18Dec2026 09:02:17.217] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[18Dec2026 09:02:17.275] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT
+[18Dec2026 09:02:17.397] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa
+[18Dec2026 09:02:17.526] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[18Dec2026 09:02:17.527] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+		Void Grave 1.1.2 (voidgrave)
+[18Dec2026 09:02:17.957] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.268, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --assetIndex, 17, --width, 1280, --height, 720, --username, grafingl]
+[18Dec2026 09:02:19.407] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 270 milliseconds
+[18Dec2026 09:02:20.423] [pool-7-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[18Dec2026 09:02:24.703] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 09:02:24.704] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 09:02:24.707] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18Dec2026 09:02:24.709] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18Dec2026 09:02:24.710] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18Dec2026 09:02:24.818] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/void-grave/void-grave/build/moddev/artifacts/neoforge-21.1.268.jar%23177!/assets/.mcassetsroot' uses unexpected schema
+[18Dec2026 09:02:24.820] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/void-grave/void-grave/build/moddev/artifacts/neoforge-21.1.268.jar%23177!/data/.mcassetsroot' uses unexpected schema
+[18Dec2026 09:02:24.866] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[18Dec2026 09:02:24.873] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: grafingl
+[18Dec2026 09:02:24.964] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[18Dec2026 09:02:25.371] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[18Dec2026 09:02:25.708] [modloading-sync-worker/WARN] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Configuration file /home/runner/work/void-grave/void-grave/run-screenshots/config/voidgrave-common.toml is not correct. Correcting
+[18Dec2026 09:02:26.394] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: []
+[18Dec2026 09:02:26.698] [Render thread/ERROR] [com.mojang.text2speech.Narrator/]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar%23110!/:?]
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?]
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/void-grave/void-grave/build/classes/java/gametest:/home/runner/work/void-grave/void-grave/build/resources/gametest:/home/runner/work/void-grave/void-grave/build/moddev/artifacts/neoforge-21.1.268.jar:/home/runner/work/void-grave/void-grave/build/moddev/artifacts/neoforge-21.1.268-client-extra-aka-minecraft-resources.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/DevLaunch/1.0.2/2e0e9a67793d5bfdedee4f9ea00934dbf3f2e22d/DevLaunch-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/4.0.45/dc7a8b1370054dd0e2d70c1db4ddf4092793c115/earlydisplay-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/4.0.45/4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5/loader-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.accesstransformers/at-modlauncher/10.0.1/5aba50202aceead086bc09fbc2751c9f05cb4890/at-modlauncher-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/accesstransformers/10.0.1/fd83b5725f76eae9115e9355fa1c456a6a441400/accesstransformers-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/bus/8.0.5/5b2d33285ab5d1554e9798ad98c40d6ea3868bd5/bus-8.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/coremods/7.0.3/9147e6f638b4272b3bd5fc8f92ad37802512c6c/coremods-7.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/11.0.5/b8f0d49294f733fdb6173931b263553e943dc950/modlauncher-11.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.0/52fe1949be64e3303aabaaa21e315f551db9c9f4/mergetool-2.0.0-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.8.3/90b2fd6efcb4a7d5b9810cf78f9d824994d717f2/toml-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.8.3/b442a95f09e349927f5a945ecb594455870fcf4f/core-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarSelector/0.4.1/fb3cc7a58af22ad2880adb98af6d518128c47dae/JarJarSelector-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarMetadata/0.4.1/f8da03683dc81694556dc3e177c5e3bb77ae6fcb/JarJarMetadata-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/b562e9bb61235c9520e26282cdee71f8f802d1fc/terminalconsoleappender-1.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/2.0.2/1a2d076cbc33b0520cbacd591224427b2a20047d/bootstraplauncher-2.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/3.0.8/c0ef95cecd8699a0449053ac7d9c160748d902cd/securejarhandler-3.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarFileSystems/0.4.1/78f59f89defcd032ed788b151ca6a0d40ace796a/JarJarFileSystems-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.15/ca408b131759478f164e010fae0d73997e125fb5/srgutils-0.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/8f15415b022a25b473e8e16c28ae913186ffb9c4/jline-reader-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.33.0/de2b60b62da487644fc11f734e73c8b0b431238f/checker-qual-3.33.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/2.8/c85270e307e7b822f1086b93689124b89768e273/j2objc-annotations-2.8.jar:/home/runner/work/void-grave/void-grave/build/classes/java/main:/home/runner/work/void-grave/void-grave/build/resources/main)
+	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?]
+	... 23 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/void-grave/void-grave/build/classes/java/gametest:/home/runner/work/void-grave/void-grave/build/resources/gametest:/home/runner/work/void-grave/void-grave/build/moddev/artifacts/neoforge-21.1.268.jar:/home/runner/work/void-grave/void-grave/build/moddev/artifacts/neoforge-21.1.268-client-extra-aka-minecraft-resources.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/DevLaunch/1.0.2/2e0e9a67793d5bfdedee4f9ea00934dbf3f2e22d/DevLaunch-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/4.0.45/dc7a8b1370054dd0e2d70c1db4ddf4092793c115/earlydisplay-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/4.0.45/4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5/loader-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.accesstransformers/at-modlauncher/10.0.1/5aba50202aceead086bc09fbc2751c9f05cb4890/at-modlauncher-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/accesstransformers/10.0.1/fd83b5725f76eae9115e9355fa1c456a6a441400/accesstransformers-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/bus/8.0.5/5b2d33285ab5d1554e9798ad98c40d6ea3868bd5/bus-8.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/coremods/7.0.3/9147e6f638b4272b3bd5fc8f92ad37802512c6c/coremods-7.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/11.0.5/b8f0d49294f733fdb6173931b263553e943dc950/modlauncher-11.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.0/52fe1949be64e3303aabaaa21e315f551db9c9f4/mergetool-2.0.0-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.8.3/90b2fd6efcb4a7d5b9810cf78f9d824994d717f2/toml-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.8.3/b442a95f09e349927f5a945ecb594455870fcf4f/core-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarSelector/0.4.1/fb3cc7a58af22ad2880adb98af6d518128c47dae/JarJarSelector-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarMetadata/0.4.1/f8da03683dc81694556dc3e177c5e3bb77ae6fcb/JarJarMetadata-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/b562e9bb61235c9520e26282cdee71f8f802d1fc/terminalconsoleappender-1.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/2.0.2/1a2d076cbc33b0520cbacd591224427b2a20047d/bootstraplauncher-2.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/3.0.8/c0ef95cecd8699a0449053ac7d9c160748d902cd/securejarhandler-3.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarFileSystems/0.4.1/78f59f89defcd032ed788b151ca6a0d40ace796a/JarJarFileSystems-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.15/ca408b131759478f164e010fae0d73997e125fb5/srgutils-0.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/8f15415b022a25b473e8e16c28ae913186ffb9c4/jline-reader-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.33.0/de2b60b62da487644fc11f734e73c8b0b431238f/checker-qual-3.33.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/2.8/c85270e307e7b822f1086b93689124b89768e273/j2objc-annotations-2.8.jar:/home/runner/work/void-grave/void-grave/build/classes/java/main:/home/runner/work/void-grave/void-grave/build/resources/main)
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.extractFromResourcePath(Native.java:1141) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?]
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[18Dec2026 09:02:26.740] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/voidgrave, mod/neoforge
+[18Dec2026 09:02:27.017] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[18Dec2026 09:02:27.506] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[18Dec2026 09:02:29.034] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[18Dec2026 09:02:29.034] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[18Dec2026 09:02:29.176] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:128) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:42) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.268.jar%23177!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.268.jar%23177!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.268.jar%23177!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[18Dec2026 09:02:29.289] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[18Dec2026 09:02:29.303] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[18Dec2026 09:02:29.304] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[18Dec2026 09:02:29.305] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[18Dec2026 09:02:29.306] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[18Dec2026 09:02:29.311] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[18Dec2026 09:02:29.312] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[18Dec2026 09:02:29.312] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[18Dec2026 09:02:29.313] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[18Dec2026 09:02:29.378] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[18Dec2026 09:02:29.380] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[18Dec2026 09:02:29.381] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[18Dec2026 09:02:29.381] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[18Dec2026 09:02:29.382] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[18Dec2026 09:02:29.515] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[18Dec2026 09:02:29.659] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
+[18Dec2026 09:02:32.889] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1290 recipes
+[18Dec2026 09:02:33.063] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[18Dec2026 09:02:33.642] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[18Dec2026 09:02:33.642] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[18Dec2026 09:02:34.496] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[18Dec2026 09:02:34.680] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Подготовка области возрождения: 2%
+[18Dec2026 09:02:34.860] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[18Dec2026 09:02:34.879] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 200 ms
+[18Dec2026 09:02:34.890] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[18Dec2026 09:02:34.891] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[18Dec2026 09:02:36.100] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: grafingl[local:E:7c6327e2] logged in with entity id 1 at (7.5, -60.0, -6.5)
+[18Dec2026 09:02:36.193] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: grafingl присоединился к игре
+[18Dec2026 09:02:36.617] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[18Dec2026 09:02:36.880] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: grafingl получил достижение «[Осыпь меня алмазами]»
+[18Dec2026 09:02:36.885] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: grafingl достиг цели «[Где твои крылья?]»
+[18Dec2026 09:02:36.903] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: grafingl получил достижение «[Каменный век]»
+[18Dec2026 09:02:37.487] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] grafingl получил достижение «[Осыпь меня алмазами]»
+[18Dec2026 09:02:37.498] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] grafingl достиг цели «[Где твои крылья?]»
+[18Dec2026 09:02:37.499] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] grafingl получил достижение «[Каменный век]»
+[18Dec2026 09:02:37.976] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 34 advancements
+[18Dec2026 09:02:40.256] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 01_inventory_before_death (screen: InventoryScreen)
+[18Dec2026 09:02:44.067] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: grafingl выпал из мира
+[18Dec2026 09:02:44.099] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] grafingl выпал из мира
+[18Dec2026 09:02:45.407] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 02_death_screen (screen: DeathScreen)
+[18Dec2026 09:02:45.739] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Ты погиб. Причина: падение в бездну
+[18Dec2026 09:02:45.740] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Место смерти: [307, -259, -7]
+[18Dec2026 09:02:45.741] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Твой сундук находится здесь: [307, -63, -7]
+[18Dec2026 09:02:45.742] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Измерение: обычный мир
+[18Dec2026 09:02:45.742] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Нажми на координаты, чтобы вставить команду телепортации.
+[18Dec2026 09:02:47.738] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS death logs in the inventory after respawning: 1
+[18Dec2026 09:02:48.043] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 20_chat_after_respawn (screen: ChatScreen)
+[18Dec2026 09:02:48.044] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS clickable coordinates in chat: 6
+[18Dec2026 09:02:48.044] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS the chest's coordinates in chat do this when clicked: SUGGEST_COMMAND '/execute in minecraft:overworld run tp @s 307 -63 -7'
+[18Dec2026 09:02:48.236] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS after the click in chat the chat box holds: '/execute in minecraft:overworld run tp @s 307 -63 -7'
+[18Dec2026 09:02:48.237] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 21_chat_click_fills_command (screen: ChatScreen)
+[18Dec2026 09:02:48.786] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS the player stayed in place after the click in chat: true
+[18Dec2026 09:02:49.339] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 22_death_log (screen: DeathLogScreen)
+[18Dec2026 09:02:49.339] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS the death log shows page 1 with 3 clickable places
+[18Dec2026 09:02:49.537] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot readme_death_log (screen: DeathLogScreen)
+[18Dec2026 09:02:49.995] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 23_death_log_second_page (screen: DeathLogScreen)
+[18Dec2026 09:02:49.995] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS after turning the page the death log shows page 2
+[18Dec2026 09:02:50.442] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 24_death_log_gui_scale_2 (screen: DeathLogScreen)
+[18Dec2026 09:02:50.740] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 25_death_log_gui_scale_1 (screen: DeathLogScreen)
+[18Dec2026 09:02:51.245] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS a click on the chest's coordinates in the death log opened ChatScreen holding '/tp @s 307 -63 -7' (offered: '/tp @s 307 -63 -7')
+[18Dec2026 09:02:51.247] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 26_death_log_click_fills_command (screen: ChatScreen)
+[18Dec2026 09:02:51.797] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS the player stayed in place after the click in the death log: true
+[18Dec2026 09:02:53.114] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_000 (screen: none)
+[18Dec2026 09:02:53.365] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_001 (screen: none)
+[18Dec2026 09:02:53.614] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_002 (screen: none)
+[18Dec2026 09:02:53.867] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_003 (screen: none)
+[18Dec2026 09:02:54.111] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_004 (screen: none)
+[18Dec2026 09:02:54.361] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_005 (screen: none)
+[18Dec2026 09:02:54.617] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_006 (screen: none)
+[18Dec2026 09:02:54.868] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_007 (screen: none)
+[18Dec2026 09:02:55.114] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_008 (screen: none)
+[18Dec2026 09:02:55.364] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_009 (screen: none)
+[18Dec2026 09:02:55.612] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_010 (screen: none)
+[18Dec2026 09:02:55.862] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_011 (screen: none)
+[18Dec2026 09:02:56.111] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_012 (screen: none)
+[18Dec2026 09:02:56.368] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_013 (screen: none)
+[18Dec2026 09:02:56.615] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_014 (screen: none)
+[18Dec2026 09:02:56.864] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_015 (screen: none)
+[18Dec2026 09:02:57.116] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_016 (screen: none)
+[18Dec2026 09:02:57.365] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_017 (screen: none)
+[18Dec2026 09:02:57.616] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_018 (screen: none)
+[18Dec2026 09:02:57.860] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_019 (screen: none)
+[18Dec2026 09:02:58.115] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_020 (screen: none)
+[18Dec2026 09:02:58.365] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_021 (screen: none)
+[18Dec2026 09:02:58.615] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_022 (screen: none)
+[18Dec2026 09:02:58.866] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_023 (screen: none)
+[18Dec2026 09:02:59.115] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_024 (screen: none)
+[18Dec2026 09:02:59.363] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_025 (screen: none)
+[18Dec2026 09:02:59.611] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_026 (screen: none)
+[18Dec2026 09:02:59.861] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_027 (screen: none)
+[18Dec2026 09:03:00.116] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_028 (screen: none)
+[18Dec2026 09:03:00.366] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_029 (screen: none)
+[18Dec2026 09:03:00.615] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_030 (screen: none)
+[18Dec2026 09:03:00.864] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_031 (screen: none)
+[18Dec2026 09:03:01.115] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_032 (screen: none)
+[18Dec2026 09:03:01.363] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_033 (screen: none)
+[18Dec2026 09:03:01.614] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_034 (screen: none)
+[18Dec2026 09:03:01.861] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_035 (screen: none)
+[18Dec2026 09:03:02.113] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_036 (screen: none)
+[18Dec2026 09:03:02.364] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_037 (screen: none)
+[18Dec2026 09:03:02.613] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_038 (screen: none)
+[18Dec2026 09:03:02.861] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_039 (screen: none)
+[18Dec2026 09:03:03.115] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_040 (screen: none)
+[18Dec2026 09:03:03.367] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_041 (screen: none)
+[18Dec2026 09:03:03.616] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_042 (screen: none)
+[18Dec2026 09:03:03.866] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_043 (screen: none)
+[18Dec2026 09:03:04.117] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_044 (screen: none)
+[18Dec2026 09:03:04.361] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_045 (screen: none)
+[18Dec2026 09:03:04.618] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_046 (screen: none)
+[18Dec2026 09:03:04.866] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_047 (screen: none)
+[18Dec2026 09:03:05.110] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_048 (screen: none)
+[18Dec2026 09:03:05.362] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_049 (screen: none)
+[18Dec2026 09:03:05.612] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_050 (screen: none)
+[18Dec2026 09:03:05.862] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_051 (screen: none)
+[18Dec2026 09:03:06.111] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_052 (screen: none)
+[18Dec2026 09:03:06.361] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_053 (screen: none)
+[18Dec2026 09:03:06.612] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_054 (screen: none)
+[18Dec2026 09:03:06.861] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_055 (screen: none)
+[18Dec2026 09:03:07.112] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_056 (screen: none)
+[18Dec2026 09:03:07.362] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_057 (screen: none)
+[18Dec2026 09:03:07.611] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_058 (screen: none)
+[18Dec2026 09:03:07.868] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_059 (screen: none)
+[18Dec2026 09:03:08.118] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_060 (screen: none)
+[18Dec2026 09:03:08.367] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_061 (screen: none)
+[18Dec2026 09:03:08.611] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_062 (screen: none)
+[18Dec2026 09:03:08.860] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_063 (screen: none)
+[18Dec2026 09:03:09.117] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_064 (screen: none)
+[18Dec2026 09:03:09.362] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_065 (screen: none)
+[18Dec2026 09:03:09.611] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_066 (screen: none)
+[18Dec2026 09:03:09.861] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_067 (screen: none)
+[18Dec2026 09:03:10.117] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_068 (screen: none)
+[18Dec2026 09:03:10.360] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_069 (screen: none)
+[18Dec2026 09:03:10.614] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_070 (screen: none)
+[18Dec2026 09:03:10.862] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_071 (screen: none)
+[18Dec2026 09:03:11.116] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_072 (screen: none)
+[18Dec2026 09:03:11.367] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_073 (screen: none)
+[18Dec2026 09:03:11.616] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_074 (screen: none)
+[18Dec2026 09:03:11.865] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_075 (screen: none)
+[18Dec2026 09:03:12.116] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_076 (screen: none)
+[18Dec2026 09:03:12.364] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_077 (screen: none)
+[18Dec2026 09:03:12.612] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_078 (screen: none)
+[18Dec2026 09:03:12.863] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_079 (screen: none)
+[18Dec2026 09:03:13.118] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_080 (screen: none)
+[18Dec2026 09:03:13.366] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_081 (screen: none)
+[18Dec2026 09:03:13.618] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_082 (screen: none)
+[18Dec2026 09:03:13.864] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_083 (screen: none)
+[18Dec2026 09:03:14.113] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_084 (screen: none)
+[18Dec2026 09:03:14.364] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_085 (screen: none)
+[18Dec2026 09:03:14.618] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_086 (screen: none)
+[18Dec2026 09:03:14.863] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_087 (screen: none)
+[18Dec2026 09:03:15.115] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_088 (screen: none)
+[18Dec2026 09:03:15.363] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_089 (screen: none)
+[18Dec2026 09:03:15.610] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_090 (screen: none)
+[18Dec2026 09:03:15.867] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_091 (screen: none)
+[18Dec2026 09:03:16.111] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_092 (screen: none)
+[18Dec2026 09:03:16.367] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_093 (screen: none)
+[18Dec2026 09:03:16.615] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_094 (screen: none)
+[18Dec2026 09:03:16.862] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_095 (screen: none)
+[18Dec2026 09:03:17.118] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_096 (screen: none)
+[18Dec2026 09:03:17.367] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_097 (screen: none)
+[18Dec2026 09:03:17.617] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_098 (screen: none)
+[18Dec2026 09:03:17.864] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_099 (screen: none)
+[18Dec2026 09:03:18.112] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_100 (screen: none)
+[18Dec2026 09:03:18.366] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_101 (screen: none)
+[18Dec2026 09:03:18.615] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_102 (screen: none)
+[18Dec2026 09:03:18.864] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_103 (screen: none)
+[18Dec2026 09:03:19.115] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_104 (screen: none)
+[18Dec2026 09:03:19.364] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_105 (screen: none)
+[18Dec2026 09:03:19.612] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_106 (screen: none)
+[18Dec2026 09:03:19.860] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_107 (screen: none)
+[18Dec2026 09:03:20.110] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_108 (screen: none)
+[18Dec2026 09:03:20.362] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_109 (screen: none)
+[18Dec2026 09:03:20.610] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_110 (screen: none)
+[18Dec2026 09:03:20.865] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_111 (screen: none)
+[18Dec2026 09:03:21.114] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_112 (screen: none)
+[18Dec2026 09:03:21.362] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_113 (screen: none)
+[18Dec2026 09:03:21.617] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_114 (screen: none)
+[18Dec2026 09:03:21.864] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_115 (screen: none)
+[18Dec2026 09:03:22.112] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_116 (screen: none)
+[18Dec2026 09:03:22.364] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_117 (screen: none)
+[18Dec2026 09:03:22.612] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_118 (screen: none)
+[18Dec2026 09:03:22.860] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_119 (screen: none)
+[18Dec2026 09:03:23.117] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_120 (screen: none)
+[18Dec2026 09:03:23.364] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_121 (screen: none)
+[18Dec2026 09:03:23.612] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_122 (screen: none)
+[18Dec2026 09:03:23.868] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_123 (screen: none)
+[18Dec2026 09:03:24.116] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot rise_124 (screen: none)
+[18Dec2026 09:03:26.421] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot readme_island (screen: none)
+[18Dec2026 09:03:26.426] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -57.0, -24.05)
+[18Dec2026 09:03:26.426] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS chest home (307.5, -63.0, -6.5) (world bottom -64), death column 307.5 -6.5
+[18Dec2026 09:03:29.674] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_000 (screen: none)
+[18Dec2026 09:03:29.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_001 (screen: none)
+[18Dec2026 09:03:30.171] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_002 (screen: none)
+[18Dec2026 09:03:30.427] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_003 (screen: none)
+[18Dec2026 09:03:30.676] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_004 (screen: none)
+[18Dec2026 09:03:30.924] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_005 (screen: none)
+[18Dec2026 09:03:31.172] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_006 (screen: none)
+[18Dec2026 09:03:31.424] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_007 (screen: none)
+[18Dec2026 09:03:31.677] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_008 (screen: none)
+[18Dec2026 09:03:31.928] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_009 (screen: none)
+[18Dec2026 09:03:32.174] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_010 (screen: none)
+[18Dec2026 09:03:32.430] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_011 (screen: none)
+[18Dec2026 09:03:32.670] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_012 (screen: none)
+[18Dec2026 09:03:32.920] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_013 (screen: none)
+[18Dec2026 09:03:33.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_014 (screen: none)
+[18Dec2026 09:03:33.426] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_015 (screen: none)
+[18Dec2026 09:03:33.679] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_016 (screen: none)
+[18Dec2026 09:03:33.924] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_017 (screen: none)
+[18Dec2026 09:03:34.171] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_018 (screen: none)
+[18Dec2026 09:03:34.426] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_019 (screen: none)
+[18Dec2026 09:03:34.674] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_020 (screen: none)
+[18Dec2026 09:03:34.927] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_021 (screen: none)
+[18Dec2026 09:03:35.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_022 (screen: none)
+[18Dec2026 09:03:35.426] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_023 (screen: none)
+[18Dec2026 09:03:35.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_024 (screen: none)
+[18Dec2026 09:03:35.923] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_025 (screen: none)
+[18Dec2026 09:03:36.178] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_026 (screen: none)
+[18Dec2026 09:03:36.429] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_027 (screen: none)
+[18Dec2026 09:03:36.677] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_028 (screen: none)
+[18Dec2026 09:03:36.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_029 (screen: none)
+[18Dec2026 09:03:37.178] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_030 (screen: none)
+[18Dec2026 09:03:37.427] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_031 (screen: none)
+[18Dec2026 09:03:37.677] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_032 (screen: none)
+[18Dec2026 09:03:37.928] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_033 (screen: none)
+[18Dec2026 09:03:38.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_034 (screen: none)
+[18Dec2026 09:03:38.428] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_035 (screen: none)
+[18Dec2026 09:03:38.671] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_036 (screen: none)
+[18Dec2026 09:03:38.925] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_037 (screen: none)
+[18Dec2026 09:03:39.170] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_038 (screen: none)
+[18Dec2026 09:03:39.425] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_039 (screen: none)
+[18Dec2026 09:03:39.673] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_040 (screen: none)
+[18Dec2026 09:03:39.920] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_041 (screen: none)
+[18Dec2026 09:03:40.175] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_042 (screen: none)
+[18Dec2026 09:03:40.423] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_043 (screen: none)
+[18Dec2026 09:03:40.671] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_044 (screen: none)
+[18Dec2026 09:03:40.924] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_045 (screen: none)
+[18Dec2026 09:03:41.170] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_046 (screen: none)
+[18Dec2026 09:03:41.425] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_047 (screen: none)
+[18Dec2026 09:03:41.670] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_048 (screen: none)
+[18Dec2026 09:03:41.925] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_049 (screen: none)
+[18Dec2026 09:03:42.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_050 (screen: none)
+[18Dec2026 09:03:42.424] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_051 (screen: none)
+[18Dec2026 09:03:42.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_052 (screen: none)
+[18Dec2026 09:03:42.925] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_053 (screen: none)
+[18Dec2026 09:03:43.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_054 (screen: none)
+[18Dec2026 09:03:43.428] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_055 (screen: none)
+[18Dec2026 09:03:43.670] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_056 (screen: none)
+[18Dec2026 09:03:43.923] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_057 (screen: none)
+[18Dec2026 09:03:44.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_058 (screen: none)
+[18Dec2026 09:03:44.425] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_059 (screen: none)
+[18Dec2026 09:03:44.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_060 (screen: none)
+[18Dec2026 09:03:44.926] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_061 (screen: none)
+[18Dec2026 09:03:45.172] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_062 (screen: none)
+[18Dec2026 09:03:45.425] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_063 (screen: none)
+[18Dec2026 09:03:45.670] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_064 (screen: none)
+[18Dec2026 09:03:45.925] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_065 (screen: none)
+[18Dec2026 09:03:46.178] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_066 (screen: none)
+[18Dec2026 09:03:46.422] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_067 (screen: none)
+[18Dec2026 09:03:46.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_068 (screen: none)
+[18Dec2026 09:03:46.920] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_069 (screen: none)
+[18Dec2026 09:03:47.172] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_070 (screen: none)
+[18Dec2026 09:03:47.428] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_071 (screen: none)
+[18Dec2026 09:03:47.673] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_072 (screen: none)
+[18Dec2026 09:03:47.928] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_073 (screen: none)
+[18Dec2026 09:03:48.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_074 (screen: none)
+[18Dec2026 09:03:48.420] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_075 (screen: none)
+[18Dec2026 09:03:48.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_076 (screen: none)
+[18Dec2026 09:03:48.920] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_077 (screen: none)
+[18Dec2026 09:03:49.178] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_078 (screen: none)
+[18Dec2026 09:03:49.423] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_079 (screen: none)
+[18Dec2026 09:03:49.676] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_080 (screen: none)
+[18Dec2026 09:03:49.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_081 (screen: none)
+[18Dec2026 09:03:50.170] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_082 (screen: none)
+[18Dec2026 09:03:50.424] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_083 (screen: none)
+[18Dec2026 09:03:50.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_084 (screen: none)
+[18Dec2026 09:03:50.926] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_085 (screen: none)
+[18Dec2026 09:03:51.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_086 (screen: none)
+[18Dec2026 09:03:51.421] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_087 (screen: none)
+[18Dec2026 09:03:51.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_088 (screen: none)
+[18Dec2026 09:03:51.926] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hover_089 (screen: none)
+[18Dec2026 09:03:52.176] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot readme_closeup (screen: none)
+[18Dec2026 09:03:52.176] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:03:52.928] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_000 (screen: none)
+[18Dec2026 09:03:53.172] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_001 (screen: none)
+[18Dec2026 09:03:53.427] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_002 (screen: none)
+[18Dec2026 09:03:53.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_003 (screen: none)
+[18Dec2026 09:03:53.927] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_004 (screen: none)
+[18Dec2026 09:03:54.172] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_005 (screen: none)
+[18Dec2026 09:03:54.425] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_006 (screen: none)
+[18Dec2026 09:03:54.673] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_007 (screen: none)
+[18Dec2026 09:03:54.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_008 (screen: none)
+[18Dec2026 09:03:55.172] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_009 (screen: none)
+[18Dec2026 09:03:55.421] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_010 (screen: none)
+[18Dec2026 09:03:55.676] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_011 (screen: none)
+[18Dec2026 09:03:55.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_012 (screen: none)
+[18Dec2026 09:03:56.174] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_013 (screen: none)
+[18Dec2026 09:03:56.424] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_014 (screen: none)
+[18Dec2026 09:03:56.670] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_015 (screen: none)
+[18Dec2026 09:03:56.920] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_016 (screen: none)
+[18Dec2026 09:03:57.174] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_017 (screen: none)
+[18Dec2026 09:03:57.421] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_018 (screen: none)
+[18Dec2026 09:03:57.676] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_019 (screen: none)
+[18Dec2026 09:03:57.921] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_020 (screen: none)
+[18Dec2026 09:03:58.174] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_021 (screen: none)
+[18Dec2026 09:03:58.428] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_022 (screen: none)
+[18Dec2026 09:03:58.673] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_023 (screen: none)
+[18Dec2026 09:03:58.929] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_024 (screen: none)
+[18Dec2026 09:03:59.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_025 (screen: none)
+[18Dec2026 09:03:59.421] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_026 (screen: none)
+[18Dec2026 09:03:59.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_027 (screen: none)
+[18Dec2026 09:03:59.928] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_028 (screen: none)
+[18Dec2026 09:04:00.170] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_029 (screen: none)
+[18Dec2026 09:04:00.422] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_030 (screen: none)
+[18Dec2026 09:04:00.670] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_031 (screen: none)
+[18Dec2026 09:04:00.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_032 (screen: none)
+[18Dec2026 09:04:01.172] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_033 (screen: none)
+[18Dec2026 09:04:01.427] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_034 (screen: none)
+[18Dec2026 09:04:01.673] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_035 (screen: none)
+[18Dec2026 09:04:01.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_036 (screen: none)
+[18Dec2026 09:04:02.175] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_037 (screen: none)
+[18Dec2026 09:04:02.424] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_038 (screen: none)
+[18Dec2026 09:04:02.671] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_039 (screen: none)
+[18Dec2026 09:04:02.925] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_040 (screen: none)
+[18Dec2026 09:04:03.176] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_041 (screen: none)
+[18Dec2026 09:04:03.421] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_042 (screen: none)
+[18Dec2026 09:04:03.678] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_043 (screen: none)
+[18Dec2026 09:04:03.926] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_044 (screen: none)
+[18Dec2026 09:04:04.170] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_045 (screen: none)
+[18Dec2026 09:04:04.422] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_046 (screen: none)
+[18Dec2026 09:04:04.677] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_047 (screen: none)
+[18Dec2026 09:04:04.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_048 (screen: none)
+[18Dec2026 09:04:05.170] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_049 (screen: none)
+[18Dec2026 09:04:05.427] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_050 (screen: none)
+[18Dec2026 09:04:05.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_051 (screen: none)
+[18Dec2026 09:04:05.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_052 (screen: none)
+[18Dec2026 09:04:06.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_053 (screen: none)
+[18Dec2026 09:04:06.427] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_054 (screen: none)
+[18Dec2026 09:04:06.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_055 (screen: none)
+[18Dec2026 09:04:06.920] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_056 (screen: none)
+[18Dec2026 09:04:07.173] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_057 (screen: none)
+[18Dec2026 09:04:07.426] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_058 (screen: none)
+[18Dec2026 09:04:07.673] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_059 (screen: none)
+[18Dec2026 09:04:07.925] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_060 (screen: none)
+[18Dec2026 09:04:08.171] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_061 (screen: none)
+[18Dec2026 09:04:08.425] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_062 (screen: none)
+[18Dec2026 09:04:08.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_063 (screen: none)
+[18Dec2026 09:04:08.926] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_064 (screen: none)
+[18Dec2026 09:04:09.171] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_065 (screen: none)
+[18Dec2026 09:04:09.424] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_066 (screen: none)
+[18Dec2026 09:04:09.676] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_067 (screen: none)
+[18Dec2026 09:04:09.924] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_068 (screen: none)
+[18Dec2026 09:04:10.170] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_069 (screen: none)
+[18Dec2026 09:04:10.426] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_070 (screen: none)
+[18Dec2026 09:04:10.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_071 (screen: none)
+[18Dec2026 09:04:10.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_072 (screen: none)
+[18Dec2026 09:04:11.176] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_073 (screen: none)
+[18Dec2026 09:04:11.420] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_074 (screen: none)
+[18Dec2026 09:04:11.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_075 (screen: none)
+[18Dec2026 09:04:11.926] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_076 (screen: none)
+[18Dec2026 09:04:12.173] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_077 (screen: none)
+[18Dec2026 09:04:12.423] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_078 (screen: none)
+[18Dec2026 09:04:12.674] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_079 (screen: none)
+[18Dec2026 09:04:12.920] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_080 (screen: none)
+[18Dec2026 09:04:13.173] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_081 (screen: none)
+[18Dec2026 09:04:13.426] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_082 (screen: none)
+[18Dec2026 09:04:13.671] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_083 (screen: none)
+[18Dec2026 09:04:13.922] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_084 (screen: none)
+[18Dec2026 09:04:14.178] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_085 (screen: none)
+[18Dec2026 09:04:14.425] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_086 (screen: none)
+[18Dec2026 09:04:14.673] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_087 (screen: none)
+[18Dec2026 09:04:14.927] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_088 (screen: none)
+[18Dec2026 09:04:15.172] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_089 (screen: none)
+[18Dec2026 09:04:15.426] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_090 (screen: none)
+[18Dec2026 09:04:15.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_091 (screen: none)
+[18Dec2026 09:04:15.923] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_092 (screen: none)
+[18Dec2026 09:04:16.177] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_093 (screen: none)
+[18Dec2026 09:04:16.422] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_094 (screen: none)
+[18Dec2026 09:04:16.675] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_095 (screen: none)
+[18Dec2026 09:04:16.924] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_096 (screen: none)
+[18Dec2026 09:04:17.171] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_097 (screen: none)
+[18Dec2026 09:04:17.424] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_098 (screen: none)
+[18Dec2026 09:04:17.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_099 (screen: none)
+[18Dec2026 09:04:17.923] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_100 (screen: none)
+[18Dec2026 09:04:18.178] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_101 (screen: none)
+[18Dec2026 09:04:18.423] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_102 (screen: none)
+[18Dec2026 09:04:18.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_103 (screen: none)
+[18Dec2026 09:04:18.928] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_104 (screen: none)
+[18Dec2026 09:04:19.173] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_105 (screen: none)
+[18Dec2026 09:04:19.427] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_106 (screen: none)
+[18Dec2026 09:04:19.674] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_107 (screen: none)
+[18Dec2026 09:04:19.927] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_108 (screen: none)
+[18Dec2026 09:04:20.173] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_109 (screen: none)
+[18Dec2026 09:04:20.426] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_110 (screen: none)
+[18Dec2026 09:04:20.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_111 (screen: none)
+[18Dec2026 09:04:20.926] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_112 (screen: none)
+[18Dec2026 09:04:21.170] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_113 (screen: none)
+[18Dec2026 09:04:21.426] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_114 (screen: none)
+[18Dec2026 09:04:21.672] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_115 (screen: none)
+[18Dec2026 09:04:21.926] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_116 (screen: none)
+[18Dec2026 09:04:22.174] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_117 (screen: none)
+[18Dec2026 09:04:22.423] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_118 (screen: none)
+[18Dec2026 09:04:22.676] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot hit_119 (screen: none)
+[18Dec2026 09:04:25.990] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 07_name_when_aimed (screen: none)
+[18Dec2026 09:04:25.990] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS name shown while aiming at the balloon: 1.0
+[18Dec2026 09:04:27.301] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 08_no_name_when_looking_away (screen: none)
+[18Dec2026 09:04:27.301] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS name shown while looking away: 0.0
+[18Dec2026 09:04:27.302] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:04:27.302] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS a hit was felt: true
+[18Dec2026 09:04:27.739] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -62.409812283201944, -3.9297230320632233) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:04:27.740] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS after a hit the chest is 2.64 blocks from home, the balloon box is at (307.5, -62.00518531767918, -5.225910552090384)
+[18Dec2026 09:04:42.835] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 48 advancements
+[18Dec2026 09:04:44.532] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot readme_build (screen: none)
+[18Dec2026 09:04:44.533] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:04:44.533] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:04:44.533] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS blocks built off the sides and the bottom of the chest: 3, stone left in hand: 5, chest clear of blocks: true
+[18Dec2026 09:04:47.592] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 31_block_above_the_chest (screen: none)
+[18Dec2026 09:04:47.592] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:04:47.593] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:04:47.593] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS with a block above as well: 4 blocks, stone left: 4, chest clear of blocks: true
+[18Dec2026 09:04:50.640] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 32_knocked_between_blocks (screen: none)
+[18Dec2026 09:04:50.641] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -62.882736541330814, -6.409843330573884) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:04:50.641] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS after a hit between the blocks the chest is clear of blocks: true, 0.15 from home
+[18Dec2026 09:05:03.688] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:05:03.688] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS back home after the hit: true
+[18Dec2026 09:05:04.492] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 09_window_with_full_inventory (screen: GraveScreen)
+[18Dec2026 09:05:04.520] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Часть предметов осталась в сундуке
+[18Dec2026 09:05:05.040] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 10_window_not_enough_room (screen: GraveScreen)
+[18Dec2026 09:05:05.041] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS the death log's status after taking only a part: PARTIAL
+[18Dec2026 09:05:05.043] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:05:05.842] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot readme_window (screen: GraveScreen)
+[18Dec2026 09:05:06.289] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot readme_lid_open (screen: none)
+[18Dec2026 09:05:09.389] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot readme_age_half (screen: none)
+[18Dec2026 09:05:11.683] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot readme_age_full (screen: none)
+[18Dec2026 09:05:11.684] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS grave at (307.5, -63.0, -6.5) for grafingl, player at (307.5, -63.0, -12.05)
+[18Dec2026 09:05:11.684] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS ageing after an hour of game time: 1.0
+[18Dec2026 09:05:12.359] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Все предметы восстановлены
+[18Dec2026 09:05:12.542] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 13_right_after_take_all (screen: none)
+[18Dec2026 09:05:13.190] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 14_chest_fading (screen: none)
+[18Dec2026 09:05:15.242] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 15_chest_gone (screen: none)
+[18Dec2026 09:05:15.790] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 16_inventory_restored (screen: InventoryScreen)
+[18Dec2026 09:05:15.793] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS RESULT: PASS (own pickaxe kept: 1, own cap kept: 1, selected slot: 4, graves left: false)
+[18Dec2026 09:05:16.833] [Server thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS the death log at the end: 4 deaths, the latest is number 4 with status RETURNED
+[18Dec2026 09:05:17.385] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS screenshot 27_death_log_after_everything_was_returned (screen: DeathLogScreen)
+[18Dec2026 09:05:17.684] [Render thread/INFO] [dev.grafingl.voidgrave.gametest.ScreenshotRun/]: HARNESS DONE
+[18Dec2026 09:05:17.698] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[18Dec2026 09:05:17.715] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: grafingl lost connection: Отключение
+[18Dec2026 09:05:17.715] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: grafingl покинул игру
+[18Dec2026 09:05:17.766] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[18Dec2026 09:05:17.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[18Dec2026 09:05:17.781] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[18Dec2026 09:05:17.782] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[18Dec2026 09:05:18.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[voidgrave-test]'/minecraft:overworld
+[18Dec2026 09:05:18.310] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[voidgrave-test]'/minecraft:the_nether
+[18Dec2026 09:05:18.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[voidgrave-test]'/minecraft:the_end
+[18Dec2026 09:05:18.341] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (voidgrave-test): All chunks are saved
+[18Dec2026 09:05:18.341] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18Dec2026 09:05:18.341] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18Dec2026 09:05:18.341] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
