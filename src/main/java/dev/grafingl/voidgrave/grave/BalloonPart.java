@@ -19,10 +19,25 @@ import net.neoforged.neoforge.entity.PartEntity;
 public final class BalloonPart extends PartEntity<GraveEntity> {
     private static final EntityDimensions SIZE = EntityDimensions.fixed(GraveEntity.BALLOON_WIDTH, GraveEntity.BALLOON_HEIGHT);
 
+    private boolean positioned;
+
     BalloonPart(GraveEntity chest) {
         super(chest);
         this.noPhysics = true;
         this.refreshDimensions();
+    }
+
+    /** A multipart entity has no separate tick to snapshot its previous position for F3+B. */
+    void placeAt(double x, double y, double z) {
+        if (this.positioned) {
+            this.setOldPosAndRot();
+        }
+        this.setPos(x, y, z);
+        if (!this.positioned) {
+            // The first frame should be at the balloon, not interpolated from the world origin.
+            this.setOldPosAndRot();
+            this.positioned = true;
+        }
     }
 
     @Override

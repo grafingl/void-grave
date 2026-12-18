@@ -254,7 +254,7 @@ public class GraveGameTests {
         GraveEntity grave = onlyGraveOf(helper, owner);
 
         ServerPlayer finder = helper.makeMockServerPlayerInLevel();
-        finder.moveTo(grave.getX() + 1.0, grave.getY(), grave.getZ());
+        finder.moveTo(grave.getX() + 1.0, grave.getBoundingBox().minY, grave.getZ());
         finder.getInventory().setItem(0, new ItemStack(Items.DIRT, 5));
         GraveMenu menu = new GraveMenu(1, finder.getInventory(), grave);
         helper.assertTrue(menu.stillValid(finder), "a player next to the grave may use it");

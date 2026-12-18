@@ -60,6 +60,33 @@ public final class DeathLogData extends SavedData {
         }
     }
 
+    /** Retries must attach to the original death, not a newer death of the same player. */
+    public void pending(UUID owner, int number) {
+        DeathRecord death = find(owner, number);
+        if (death != null && death.chest() == null) {
+            death.setStatus(ChestStatus.PENDING);
+            this.setDirty();
+        }
+    }
+
+    public void attachChest(UUID owner, int number, DeathRecord.Chest chest) {
+        DeathRecord death = find(owner, number);
+        if (death != null && death.chest() == null) {
+            death.attach(chest);
+            this.setDirty();
+        }
+    }
+
+    public DeathRecord find(UUID owner, int number) {
+        List<DeathRecord> records = this.byPlayer.get(owner);
+        if (records == null) return null;
+        for (int i = records.size() - 1; i >= 0; i--) {
+            DeathRecord record = records.get(i);
+            if (record.number() == number) return record;
+        }
+        return null;
+    }
+
     /** Updates the status of the death that left this chest behind, if there is such a death. */
     public void setChestStatus(UUID player, UUID chest, ChestStatus status) {
         List<DeathRecord> records = this.byPlayer.get(player);

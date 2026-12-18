@@ -22,7 +22,7 @@ public final class GraveAim {
     public static boolean isAimedAt(GraveEntity grave) {
         Minecraft minecraft = Minecraft.getInstance();
         Entity camera = minecraft.getCameraEntity();
-        if (camera == null || minecraft.options.hideGui || !grave.isPickable() || camera.distanceToSqr(grave) > (RANGE + 4.0) * (RANGE + 4.0)) {
+        if (camera == null || minecraft.options.hideGui || !grave.isPickable() || grave.getBoundingBox().minmax(grave.balloonPart().getBoundingBox()).distanceToSqr(camera.getEyePosition()) > (RANGE + 4.0) * (RANGE + 4.0)) {
             return false;
         }
         Vec3 eye = camera.getEyePosition(1.0F);

@@ -1,13 +1,11 @@
 package dev.grafingl.voidgrave.death;
 
-import com.mojang.logging.LogUtils;
-import dev.grafingl.voidgrave.GraveConfig;
-import dev.grafingl.voidgrave.ModContent;
-import dev.grafingl.voidgrave.grave.GraveEntity;
 import dev.grafingl.voidgrave.grave.GraveInventory;
 import dev.grafingl.voidgrave.grave.GraveSlots;
 import dev.grafingl.voidgrave.journal.DeathLog;
-import dev.grafingl.voidgrave.placement.GravePlacement;
+import dev.grafingl.voidgrave.journal.DeathLogData;
+import dev.grafingl.voidgrave.journal.DeathRecord;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,7 +25,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import org.slf4j.Logger;
 
 /**
  * Turns the items a player drops when dying in the void into a grave, and has every death of a
@@ -38,8 +35,6 @@ import org.slf4j.Logger;
  * have fallen into the void: keepInventory, Curse of Vanishing and items other mods keep are respected.
  */
 public final class DeathHandler {
-    private static final Logger LOGGER = LogUtils.getLogger();
-
     private record Snapshot(List<ItemStack> liveStacks, List<ItemStack> copies, int selectedSlot, Vec3 position) {}
 
     private static final Map<UUID, Snapshot> PENDING = new HashMap<>();
@@ -93,14 +88,7 @@ public final class DeathHandler {
         }
 
         ServerLevel level = player.serverLevel();
-        Vec3 lowest = GravePlacement.lowestPlace(level, snapshot.position());
-        Vec3 where = GravePlacement.restingPlace(level, lowest);
-        GraveEntity grave = new GraveEntity(ModContent.GRAVE.get(), level);
-        grave.setPos(where);
-        // The balloon brings the chest up out of the void, all the way to the height that was chosen.
-        grave.setUp(player, snapshot.position(), snapshot.selectedSlot(), (float) (where.y - lowest.y) + GraveConfig.voidRiseBlocks());
-
-        GraveInventory contents = grave.contents();
+        GraveInventory contents = new GraveInventory();
         int[] slots = DropMatcher.match(snapshot.liveStacks(), snapshot.copies(), stacks, ItemStack::matches);
         for (int i = 0; i < stacks.size(); i++) {
             ItemStack stack = stacks.get(i).copy();
@@ -111,12 +99,17 @@ public final class DeathHandler {
             }
         }
 
-        if (!level.addFreshEntity(grave)) {
-            LOGGER.warn("Could not place a grave for {} at {}; the items are dropped as usual", player.getScoreboardName(), where);
-            return;
-        }
+        DeathRecord death = DeathLogData.of(level.getServer()).latestOf(player.getUUID());
+        PendingGraves.capture(level, player, death == null ? -1 : death.number(), snapshot.position(), snapshot.selectedSlot(), contents);
+        // From now on there is exactly one owner: the spawned entity OR the persisted retry queue.
         event.getDrops().removeAll(dropped);
-        DeathLog.chestCreated(player, grave);
+    }
+
+    @SubscribeEvent
+    public static void onLevelTick(LevelTickEvent.Post event) {
+        if (event.getLevel() instanceof ServerLevel level && level.getGameTime() % 100 == 0) {
+            PendingGraves.of(level).retry(level);
+        }
     }
 
     @SubscribeEvent

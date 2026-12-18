@@ -141,8 +141,7 @@ public class TetherPhysicsTest {
             double allowed = Math.min(wanted, 1.0 - physics.chestX());
             boolean hitWall = allowed < wanted - 1e-9;
             physics.chestMoved(allowed, physics.chestVy(), physics.chestVz(), hitWall, false, false);
-            physics.balloonMoved(false);
-            physics.settle();
+            physics.advanceBalloon((x, y, z) -> true);
             assertTrue(physics.chestX() <= 1.0 + 1e-9);
             ticks++;
         }

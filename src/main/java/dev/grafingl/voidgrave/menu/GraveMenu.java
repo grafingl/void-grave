@@ -133,7 +133,8 @@ public final class GraveMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return this.grave == null
-                || this.grave.isAlive() && !this.grave.isDissolving() && player.distanceToSqr(this.grave) <= MAX_REACH_SQR;
+                || this.grave.isAlive() && !this.grave.isDissolving() && player.level() == this.grave.level()
+                        && this.grave.getBoundingBox().distanceToSqr(player.getEyePosition()) <= MAX_REACH_SQR;
     }
 
     @Override

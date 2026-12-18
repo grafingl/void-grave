@@ -84,6 +84,7 @@
   "voidgrave.journal.place": "Place of death: ",
   "voidgrave.journal.chest": "Chest: ",
   "voidgrave.journal.status": "Status: ",
+  "voidgrave.journal.status.pending": "Items saved; waiting for a clear spot",
   "voidgrave.journal.status.waiting": "items waiting to be returned",
   "voidgrave.journal.status.partial": "items partly returned",
   "voidgrave.journal.status.returned": "all items returned",

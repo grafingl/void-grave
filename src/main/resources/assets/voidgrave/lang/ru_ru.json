@@ -84,6 +84,7 @@
   "voidgrave.journal.place": "Место смерти: ",
   "voidgrave.journal.chest": "Сундук: ",
   "voidgrave.journal.status": "Статус: ",
+  "voidgrave.journal.status.pending": "Вещи сохранены. Сундук ждёт свободного места",
   "voidgrave.journal.status.waiting": "вещи ждут возвращения",
   "voidgrave.journal.status.partial": "вещи частично возвращены",
   "voidgrave.journal.status.returned": "все вещи возвращены",

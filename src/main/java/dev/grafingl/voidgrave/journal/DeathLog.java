@@ -109,6 +109,9 @@ public final class DeathLog {
         if (chest != null) {
             lines.add(Component.translatable("message.voidgrave.death.chest", coordinates(chest.dimension(), chest.restingPlace())));
         }
+        if (death.status() == ChestStatus.PENDING) {
+            lines.add(Component.translatable("voidgrave.journal.status.pending"));
+        }
         lines.add(Component.translatable("message.voidgrave.death.dimension", dimensionName(death.dimension())));
         lines.add(Component.translatable("message.voidgrave.death.hint").withStyle(ChatFormatting.GRAY));
         return lines;

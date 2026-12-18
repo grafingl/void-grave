@@ -13,6 +13,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -40,7 +42,7 @@ public final class ChestBuilding {
     /**
      * Places the block the player holds next to the side of the chest that was aimed at.
      *
-     * @param aimedAt the aimed spot, relative to the chest's position, as the player saw it
+     * @param aimedAt the aimed spot, relative to the bottom centre of the moving box, independent of lift
      * @return whether a block was placed
      */
     public static boolean place(GraveEntity chest, ServerPlayer player, InteractionHand hand, Vec3 aimedAt) {
@@ -48,15 +50,23 @@ public final class ChestBuilding {
         ItemStack stack = player.getItemInHand(hand);
         AABB box = chest.getBoundingBox();
         double half = GraveEntity.WIDTH / 2.0;
-        int side = ChestFaces.side(aimedAt.x, aimedAt.y - chest.currentLift(), aimedAt.z, half, GraveEntity.HEIGHT);
+        int side = ChestFaces.side(aimedAt.x, aimedAt.y, aimedAt.z, half, GraveEntity.HEIGHT);
         Direction face = Direction.from3DDataValue(side);
         double x = Mth.clamp(chest.getX() + aimedAt.x, box.minX, box.maxX);
-        double y = Mth.clamp(chest.getY() + aimedAt.y, box.minY, box.maxY);
+        double y = Mth.clamp(box.minY + aimedAt.y, box.minY, box.maxY);
         double z = Mth.clamp(chest.getZ() + aimedAt.z, box.minZ, box.maxZ);
+        if (!chest.isPickable() || player.isSpectator() || !wantsToBuild(player, hand)) return false;
+        Vec3 eye = player.getEyePosition();
+        Vec3 clicked = new Vec3(x, y, z);
+        double reach = player.entityInteractionRange() + 1.0; // same small motion allowance as a vanilla interaction
+        if (eye.distanceToSqr(clicked) > reach * reach
+                || level.clip(new ClipContext(eye, clicked, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)).getType() != HitResult.Type.MISS) {
+            return false;
+        }
         // Above and below, the block also has to clear the middle of the hover: the chest's resting
         // place is kept free, so a block that reached into it would be refused.
         AABB resting = chest.restingBox();
-        boolean atHome = box.minX < resting.maxX && box.maxX > resting.minX && box.minZ < resting.maxZ && box.maxZ > resting.minZ;
+        boolean atHome = box.minY < resting.maxY + 0.5 && box.maxY > resting.minY - 0.5 && box.minX < resting.maxX && box.maxX > resting.minX && box.minZ < resting.maxZ && box.maxZ > resting.minZ;
         double bottom = atHome ? Math.min(box.minY, resting.minY) : box.minY;
         double top = atHome ? Math.max(box.maxY, resting.maxY) : box.maxY;
         BlockPos target = switch (side) {
@@ -70,6 +80,7 @@ public final class ChestBuilding {
 
         if (target.getY() < level.getMinBuildHeight() || target.getY() >= level.getMaxBuildHeight()
                 || !level.getWorldBorder().isWithinBounds(target)
+                || !player.canInteractWithBlock(target, 1.0)
                 || !level.mayInteract(player, target)
                 || !player.mayUseItemAt(target, face, stack)
                 || !level.getBlockState(target).canBeReplaced()) {

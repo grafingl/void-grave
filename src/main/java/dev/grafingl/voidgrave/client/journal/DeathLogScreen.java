@@ -7,6 +7,7 @@ import dev.grafingl.voidgrave.journal.DeathLog;
 import dev.grafingl.voidgrave.journal.JournalEntry;
 import dev.grafingl.voidgrave.journal.JournalPagePayload;
 import dev.grafingl.voidgrave.journal.JournalRequestPayload;
+import dev.grafingl.voidgrave.journal.JournalRefresh;
 import dev.grafingl.voidgrave.journal.Paging;
 import dev.grafingl.voidgrave.journal.TeleportCommand;
 import java.time.Instant;
@@ -94,6 +95,7 @@ public final class DeathLogScreen extends Screen {
     private final List<Link> links = new ArrayList<>();
     private int page;
     private int deaths;
+    private final JournalRefresh refresh = new JournalRefresh();
     private int left;
     private int top;
     @Nullable
@@ -137,12 +139,21 @@ public final class DeathLogScreen extends Screen {
         this.layOut();
     }
 
+    @Override
+    public void tick() {
+        super.tick();
+        if (this.refresh.due()) {
+            PacketDistributor.sendToServer(new JournalRequestPayload(this.page));
+        }
+    }
+
     private void turnTo(int wanted) {
         int target = Paging.clampPage(wanted, this.deaths);
         if (target == this.page) {
             return;
         }
         this.page = target;
+        this.refresh.reset();
         // A page seen before is shown at once; the server's answer then brings it up to date.
         PacketDistributor.sendToServer(new JournalRequestPayload(target));
         this.layOut();

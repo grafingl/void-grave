@@ -11,7 +11,9 @@ public enum ChestStatus {
     /** This death left no chest behind. */
     NONE("none", 0x8C8C8C),
     /** There was a chest, but it no longer exists or cannot be reached. */
-    MISSING("missing", 0x8C8C8C);
+    MISSING("missing", 0x8C8C8C),
+    /** Loot is saved, but there is not yet a safe location to create the chest. */
+    PENDING("pending", 0xE2B04A);
 
     private static final ChestStatus[] VALUES = values();
 

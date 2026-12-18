@@ -153,21 +153,18 @@ public final class TetherPhysics {
         }
     }
 
-    /** Moves the balloon by its speed, or bounces it back if something is in the way. */
-    public void balloonMoved(boolean blocked) {
-        if (blocked) {
-            this.balloonVx = -this.balloonVx * BOUNCE;
-            this.balloonVy = -this.balloonVy * BOUNCE;
-            this.balloonVz = -this.balloonVz * BOUNCE;
-        } else {
-            this.balloonX += this.balloonVx;
-            this.balloonY += this.balloonVy;
-            this.balloonZ += this.balloonVz;
-        }
+    @FunctionalInterface
+    public interface Sweep {
+        /** Can the balloon travel this entire displacement from its current position? */
+        boolean clear(double x, double y, double z);
     }
 
-    /** Second half of a tick: keeps the rope at its length and notices when everything has settled. */
-    public void settle() {
+    /** Solve the rope first, then collision-test the actual displacement including its correction. */
+    public void advanceBalloon(Sweep sweep) {
+        double oldX = this.balloonX, oldY = this.balloonY, oldZ = this.balloonZ;
+        this.balloonX += this.balloonVx;
+        this.balloonY += this.balloonVy;
+        this.balloonZ += this.balloonVz;
         double dx = this.balloonX - this.chestX;
         double dy = this.balloonY - this.chestY - RING_HEIGHT;
         double dz = this.balloonZ - this.chestZ;
@@ -182,11 +179,21 @@ public final class TetherPhysics {
             this.balloonZ = this.chestZ + dz * scale;
         }
 
+        if (!sweep.clear(this.balloonX - oldX, this.balloonY - oldY, this.balloonZ - oldZ)) {
+            this.balloonX = oldX;
+            this.balloonY = oldY;
+            this.balloonZ = oldZ;
+            this.balloonVx *= -BOUNCE;
+            this.balloonVy *= -BOUNCE;
+            this.balloonVz *= -BOUNCE;
+            return; // A solid wall wins over a taut rope this tick.
+        }
+
         boolean still = Math.abs(this.chestVx) < REST_SPEED && Math.abs(this.chestVy) < REST_SPEED && Math.abs(this.chestVz) < REST_SPEED
                 && Math.abs(this.balloonVx) < REST_SPEED && Math.abs(this.balloonVy) < REST_SPEED && Math.abs(this.balloonVz) < REST_SPEED;
         boolean home = Math.abs(this.chestX) < REST_DISTANCE && Math.abs(this.chestY) < REST_DISTANCE && Math.abs(this.chestZ) < REST_DISTANCE
                 && Math.abs(this.balloonX) < REST_DISTANCE && Math.abs(this.balloonY - REST_HEIGHT) < REST_DISTANCE && Math.abs(this.balloonZ) < REST_DISTANCE;
-        if (still && home) {
+        if (still && home && sweep.clear(-oldX, REST_HEIGHT - oldY, -oldZ)) {
             this.comeToRest();
         }
     }
@@ -195,8 +202,7 @@ public final class TetherPhysics {
     public void stepFreely() {
         this.accelerate();
         this.chestMoved(this.chestVx, this.chestVy, this.chestVz, false, false, false);
-        this.balloonMoved(false);
-        this.settle();
+        this.advanceBalloon((x, y, z) -> true);
     }
 
     /** Stops everything exactly at home. */

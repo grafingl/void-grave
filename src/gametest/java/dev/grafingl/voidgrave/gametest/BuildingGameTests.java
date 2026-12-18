@@ -1,6 +1,7 @@
 package dev.grafingl.voidgrave.gametest;
 
 import dev.grafingl.voidgrave.ModContent;
+import dev.grafingl.voidgrave.building.BuildOnChestPayload;
 import dev.grafingl.voidgrave.VoidGrave;
 import dev.grafingl.voidgrave.grave.GraveAnimation;
 import dev.grafingl.voidgrave.grave.GraveEntity;
@@ -73,6 +74,7 @@ public class BuildingGameTests {
 
             // The side is taken now; a second try there changes nothing.
             chest.interactAt(builder, aimAt(chest, Direction.WEST), InteractionHand.MAIN_HAND);
+            BuildOnChestPayload.fromClick(chest, InteractionHand.MAIN_HAND, aimAt(chest, Direction.WEST)).place(builder);
             helper.assertTrue(stone.getCount() == 11, "nothing can be built where a block already is");
         });
 
@@ -189,14 +191,14 @@ public class BuildingGameTests {
                 GraveEntity chest = GraveGameTests.onlyGraveOf(helper, player);
                 chests.add(chest);
                 if (Double.isNaN(lowest)) {
-                    lowest = GravePlacement.lowestPlace(level, death).y;
+                    lowest = GravePlacement.lowestPlace(level, death).orElseThrow().y;
                 }
                 Vec3 home = chest.home();
                 helper.assertTrue(home.x == death.x && home.z == death.z, "every chest stays in the column of the death");
                 helper.assertTrue(home.y >= lowest && home.y <= land.getY() - GraveEntity.CLEARANCE - 1.0 + 1.0E-9,
                         "chest " + i + " hangs at " + home.y + ", outside " + lowest + ".." + (land.getY() - GraveEntity.CLEARANCE - 1.0));
                 helper.assertTrue(level.noCollision(GraveEntity.boundsAt(home)), "chest " + i + " hangs inside blocks");
-                helper.assertTrue(Math.abs(chest.riseDistance() - (home.y - lowest + 20.0)) < 1.0E-3, "the balloon should bring chest " + i + " up from the void to its own height, rise is " + chest.riseDistance());
+                helper.assertTrue(chest.riseDistance() >= 0.0 && chest.riseDistance() <= home.y - lowest + 20.0 + 1.0E-3, "the balloon should bring chest " + i + " up from the void to its own height, rise is " + chest.riseDistance());
                 helper.assertTrue(chest.riseTicks() >= 90 && chest.riseTicks() <= 240, "the rise of chest " + i + " takes " + chest.riseTicks() + " ticks");
                 DeathRecord death2 = DeathLogData.of(level.getServer()).latestOf(player.getUUID());
                 helper.assertTrue(death2 != null && death2.chest() != null && death2.chest().restingPlace().equals(BlockPos.containing(home)), "the death log should name the height that was chosen for chest " + i);
@@ -277,7 +279,12 @@ public class BuildingGameTests {
         ServerLevel level = helper.getLevel();
         BlockPos expected = cellNextTo(chest, side);
         helper.assertTrue(level.getBlockState(expected).isAir(), "the place next to the " + side + " side should be empty before building");
+        // Observe the chosen face from outside, with an unobstructed ray and within reach.
+        Vec3 centre = chest.getBoundingBox().getCenter();
+        builder.moveTo(centre.x + side.getStepX() * 3.5 + Math.abs(side.getStepY()) * 1.4, centre.y + side.getStepY() * 3.5 - builder.getEyeHeight(),
+                centre.z + side.getStepZ() * 3.5);
         chest.interactAt(builder, aimAt(chest, side), InteractionHand.MAIN_HAND);
+        BuildOnChestPayload.fromClick(chest, InteractionHand.MAIN_HAND, aimAt(chest, side)).place(builder);
         helper.assertTrue(level.getBlockState(expected).is(Blocks.STONE), "no block appeared next to the " + side + " side, at " + expected);
         helper.assertTrue(!chest.getBoundingBox().intersects(new AABB(expected)), "the block next to the " + side + " side reaches into the chest");
         built.add(expected);

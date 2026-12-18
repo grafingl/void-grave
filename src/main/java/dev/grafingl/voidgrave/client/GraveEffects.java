@@ -102,7 +102,7 @@ public final class GraveEffects {
     /** 1 for everything, bigger numbers for fewer particles, 0 for none. */
     private static int thinning(GraveEntity grave) {
         Minecraft minecraft = Minecraft.getInstance();
-        double distanceSqr = minecraft.gameRenderer.getMainCamera().getPosition().distanceToSqr(grave.position());
+        double distanceSqr = grave.getBoundingBox().distanceToSqr(minecraft.gameRenderer.getMainCamera().getPosition());
         if (distanceSqr > MAX_DISTANCE_SQR) {
             return 0;
         }
